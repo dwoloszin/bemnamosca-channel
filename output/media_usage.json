@@ -169,8 +169,8 @@
       "last": "2026-11-28 08:16:27"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 26,
-      "last": "2026-11-25 08:18:49"
+      "uses": 27,
+      "last": "2026-11-29 08:18:23"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 26,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 31,
-      "last": "2026-11-27 08:17:36"
+      "uses": 32,
+      "last": "2026-11-29 08:17:20"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1985,8 +1985,8 @@
       "last": "2026-11-21 08:19:28"
     },
     "assets/images/ai/ai_20261026_person-looking-at-smartphone.png": {
-      "uses": 1,
-      "last": "2026-11-17 08:20:44"
+      "uses": 2,
+      "last": "2026-11-29 08:17:20"
     },
     "assets/images/ai/ai_20261003_brazilian-woman-holding-pharmacy-medicin.png": {
       "uses": 3,
@@ -2037,8 +2037,8 @@
       "last": "2026-11-19 08:19:29"
     },
     "assets/images/ai/ai_20261001_person-holding-pharmacy-receipt.png": {
-      "uses": 1,
-      "last": "2026-11-19 08:19:29"
+      "uses": 2,
+      "last": "2026-11-29 08:17:20"
     },
     "output/_work_carousel_feed/ai/ai_20261120_7385bd7be9.png": {
       "uses": 1,
@@ -2255,6 +2255,30 @@
     "assets/images/ai/ai_20260823_pharmaceutical-laboratory-medicine-produ.png": {
       "uses": 1,
       "last": "2026-11-28 08:15:14"
+    },
+    "output/_work_carousel_feed/ai/ai_20261129_aa477d0c4d.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
+    },
+    "output/_work_carousel_feed/ai/ai_20261129_0ba0a8a532.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
+    },
+    "output/_work_carousel_feed/ai/ai_20261129_25c75a530f.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
+    },
+    "assets/images/ai/ai_20261105_herbal-supplement-bottle-pharmacy.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
+    },
+    "assets/images/ai/ai_20260912_pharmacy-warning-sign-medicine.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
+    },
+    "assets/images/ai/ai_20261122_person-checking-price-tag-store.png": {
+      "uses": 1,
+      "last": "2026-11-29 08:17:20"
     }
   },
   "log": [
@@ -4724,6 +4748,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-11-29 08:17:20",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261129_aa477d0c4d.png",
+        "output/_work_carousel_feed/ai/ai_20261129_0ba0a8a532.png",
+        "output/_work_carousel_feed/ai/ai_20261129_25c75a530f.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261105_herbal-supplement-bottle-pharmacy.png",
+        "assets/images/ai/ai_20260912_pharmacy-warning-sign-medicine.png",
+        "assets/images/ai/ai_20261122_person-checking-price-tag-store.png",
+        "assets/images/ai/ai_20261026_person-looking-at-smartphone.png",
+        "assets/images/ai/ai_20261001_person-holding-pharmacy-receipt.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-11-29 08:18:23",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

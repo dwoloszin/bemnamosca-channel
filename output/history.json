@@ -109,7 +109,8 @@
     "anvisamandaretirarsuplementosdomercadoapsencontrarirregulari": 1795605592.6712604,
     "ogovernopermitiusubirospreosdosmedicamentosbaratosquemdecide": 1795692174.9889784,
     "mercadodecreatinamonoidratadaat2035crescimentoimpulsionadope": 1795778419.272034,
-    "anvisaregistraohertuzobiossimilardopertuzumabeparacncerdemam": 1795864647.5588074
+    "anvisaregistraohertuzobiossimilardopertuzumabeparacncerdemam": 1795864647.5588074,
+    "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164
   },
   "entries": [
     {
@@ -2897,6 +2898,26 @@
             "pertuzumabe",
             "positivo",
             "registra"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1795951187.1627164,
+      "date": "2026-11-29 08:19",
+      "kind": "carousel",
+      "title": "Nem todo suplemento pode ser vendido",
+      "stories": [
+        {
+          "key": "anvisasuspendespraydemelatoninaeoutrossuplementos",
+          "title": "Anvisa suspende spray de melatonina e outros suplementos",
+          "tokens": [
+            "anvisa",
+            "melatonina",
+            "outros",
+            "spray",
+            "suplementos",
+            "suspende"
           ]
         }
       ]
