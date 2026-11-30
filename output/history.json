@@ -110,7 +110,8 @@
     "ogovernopermitiusubirospreosdosmedicamentosbaratosquemdecide": 1795692174.9889784,
     "mercadodecreatinamonoidratadaat2035crescimentoimpulsionadope": 1795778419.272034,
     "anvisaregistraohertuzobiossimilardopertuzumabeparacncerdemam": 1795864647.5588074,
-    "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164
+    "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164,
+    "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508
   },
   "entries": [
     {
@@ -2918,6 +2919,31 @@
             "spray",
             "suplementos",
             "suspende"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796037901.4254508,
+      "date": "2026-11-30 08:25",
+      "kind": "carousel",
+      "title": "Semaglutida sint\u00e9tica aprovada pela Anvisa",
+      "stories": [
+        {
+          "key": "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern",
+          "title": "Anvisa aprova primeira semaglutida sint\u00e9tica para perda de peso - Governo Federal",
+          "tokens": [
+            "anvisa",
+            "aprova",
+            "federal",
+            "governo",
+            "para",
+            "perda",
+            "peso",
+            "primeira",
+            "semaglutida",
+            "sint",
+            "tica"
           ]
         }
       ]
