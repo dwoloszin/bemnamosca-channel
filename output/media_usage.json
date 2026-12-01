@@ -177,8 +177,8 @@
       "last": "2026-11-30 08:23:15"
     },
     "assets/music/bed_modern_pop.mp3": {
-      "uses": 26,
-      "last": "2026-11-27 08:19:06"
+      "uses": 27,
+      "last": "2026-12-01 08:29:03"
     },
     "output/_work_carousel_feed/ai/ai_20260822_b6a78e4b37.png": {
       "uses": 1,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 32,
-      "last": "2026-11-29 08:17:20"
+      "uses": 33,
+      "last": "2026-12-01 08:27:43"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1837,8 +1837,8 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_colageno_dermup.jpg": {
-      "uses": 1,
-      "last": "2026-11-11 08:16:12"
+      "uses": 2,
+      "last": "2026-12-01 08:27:43"
     },
     "output/_work_carousel_feed/pexels/8fbdaa46dc11e475.jpg": {
       "uses": 1,
@@ -1981,8 +1981,8 @@
       "last": "2026-11-25 08:17:21"
     },
     "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png": {
-      "uses": 2,
-      "last": "2026-11-21 08:19:28"
+      "uses": 3,
+      "last": "2026-12-01 08:27:43"
     },
     "assets/images/ai/ai_20261026_person-looking-at-smartphone.png": {
       "uses": 2,
@@ -2269,8 +2269,8 @@
       "last": "2026-11-29 08:17:20"
     },
     "assets/images/ai/ai_20261105_herbal-supplement-bottle-pharmacy.png": {
-      "uses": 1,
-      "last": "2026-11-29 08:17:20"
+      "uses": 2,
+      "last": "2026-12-01 08:27:43"
     },
     "assets/images/ai/ai_20260912_pharmacy-warning-sign-medicine.png": {
       "uses": 1,
@@ -2303,6 +2303,30 @@
     "assets/images/ai/ai_20261123_person-checking-medicine-label.png": {
       "uses": 1,
       "last": "2026-11-30 08:22:01"
+    },
+    "output/_work_carousel_feed/ai/ai_20261201_3d7ce4e948.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
+    },
+    "output/_work_carousel_feed/ai/ai_20261201_d4b383f902.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
+    },
+    "output/_work_carousel_feed/ai/ai_20261201_ed0c7a6413.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
+    },
+    "assets/images/ai/ai_20261115_warning-label-health-inspector.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
+    },
+    "assets/images/ai/ai_20261028_frozen-popsicle-product.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
+    },
+    "assets/images/ai/ai_20261009_older-person-holding-supplement-jar.png": {
+      "uses": 1,
+      "last": "2026-12-01 08:27:43"
     }
   },
   "log": [
@@ -4816,6 +4840,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_energetic_clap.mp3"
+    },
+    {
+      "time": "2026-12-01 08:27:43",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261201_3d7ce4e948.png",
+        "output/_work_carousel_feed/ai/ai_20261201_d4b383f902.png",
+        "output/_work_carousel_feed/ai/ai_20261201_ed0c7a6413.png",
+        "img-channel/vertical/app_colageno_dermup.jpg",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261105_herbal-supplement-bottle-pharmacy.png",
+        "assets/images/ai/ai_20261115_warning-label-health-inspector.png",
+        "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png",
+        "assets/images/ai/ai_20261028_frozen-popsicle-product.png",
+        "assets/images/ai/ai_20261009_older-person-holding-supplement-jar.png"
+      ]
+    },
+    {
+      "time": "2026-12-01 08:29:03",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_modern_pop.mp3"
     }
   ]
 }

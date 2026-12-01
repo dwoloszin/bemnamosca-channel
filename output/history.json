@@ -111,7 +111,8 @@
     "mercadodecreatinamonoidratadaat2035crescimentoimpulsionadope": 1795778419.272034,
     "anvisaregistraohertuzobiossimilardopertuzumabeparacncerdemam": 1795864647.5588074,
     "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164,
-    "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508
+    "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508,
+    "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa": 1796124598.955228
   },
   "entries": [
     {
@@ -2944,6 +2945,32 @@
             "semaglutida",
             "sint",
             "tica"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796124598.955228,
+      "date": "2026-12-01 08:29",
+      "kind": "carousel",
+      "title": "Tr\u00eas suplementos proibidos pela Anvisa",
+      "stories": [
+        {
+          "key": "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa",
+          "title": "Suplementos com col\u00e1geno, sil\u00edcio e feno-grego, da Muwiz, s\u00e3o proibidos pela Anvisa",
+          "tokens": [
+            "anvisa",
+            "cio",
+            "col",
+            "com",
+            "feno",
+            "geno",
+            "grego",
+            "muwiz",
+            "pela",
+            "proibidos",
+            "sil",
+            "suplementos"
           ]
         }
       ]
