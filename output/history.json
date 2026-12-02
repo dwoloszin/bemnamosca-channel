@@ -112,7 +112,8 @@
     "anvisaregistraohertuzobiossimilardopertuzumabeparacncerdemam": 1795864647.5588074,
     "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164,
     "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508,
-    "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa": 1796124598.955228
+    "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa": 1796124598.955228,
+    "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa": 1796210739.71581
   },
   "entries": [
     {
@@ -2970,6 +2971,30 @@
             "pela",
             "proibidos",
             "sil",
+            "suplementos"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796210739.71581,
+      "date": "2026-12-02 08:25",
+      "kind": "carousel",
+      "title": "Suplemento proibido na farm\u00e1cia?",
+      "stories": [
+        {
+          "key": "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa",
+          "title": "Suplementos alimentares: o que s\u00e3o, para que servem e quais marcas a Anvisa proibiu em 2026",
+          "tokens": [
+            "2026",
+            "alimentares",
+            "anvisa",
+            "marcas",
+            "para",
+            "proibiu",
+            "quais",
+            "que",
+            "servem",
             "suplementos"
           ]
         }
