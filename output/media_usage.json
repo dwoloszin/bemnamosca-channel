@@ -169,8 +169,8 @@
       "last": "2026-12-02 08:24:36"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 27,
-      "last": "2026-11-29 08:18:23"
+      "uses": 28,
+      "last": "2026-12-03 08:25:41"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 27,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 34,
-      "last": "2026-12-02 08:23:32"
+      "uses": 35,
+      "last": "2026-12-03 08:24:34"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -2133,8 +2133,8 @@
       "last": "2026-11-23 08:16:51"
     },
     "assets/images/ai/ai_20261013_person-looking-at-smartphone-screen-conf.png": {
-      "uses": 1,
-      "last": "2026-11-23 08:16:51"
+      "uses": 2,
+      "last": "2026-12-03 08:24:34"
     },
     "assets/images/ai/ai_20260910_pharmacy-counter-medicine-box.png": {
       "uses": 1,
@@ -2233,8 +2233,8 @@
       "last": "2026-11-27 08:17:36"
     },
     "assets/images/ai/ai_20261121_person-checking-smartphone-label.png": {
-      "uses": 1,
-      "last": "2026-11-27 08:17:36"
+      "uses": 2,
+      "last": "2026-12-03 08:24:34"
     },
     "output/_work_carousel_feed/ai/ai_20261128_3882a1f4dc.png": {
       "uses": 1,
@@ -2355,6 +2355,30 @@
     "assets/images/ai/ai_20261201_dietary-supplement-bottle-pharmacy.png": {
       "uses": 1,
       "last": "2026-12-02 08:23:32"
+    },
+    "output/_work_carousel_feed/ai/ai_20261203_97ba8a9190.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
+    },
+    "output/_work_carousel_feed/ai/ai_20261203_87ac20a022.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
+    },
+    "output/_work_carousel_feed/ai/ai_20261203_d34d22b4c1.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
+    },
+    "assets/images/ai/ai_20261102_diabetes-medicine-pharmacy.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
+    },
+    "assets/images/ai/ai_20261108_melatonin-bottle-pill-tablet.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
+    },
+    "assets/images/ai/ai_20260831_medical-prescription-pen-pharmacy.png": {
+      "uses": 1,
+      "last": "2026-12-03 08:24:34"
     }
   },
   "log": [
@@ -4912,6 +4936,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-03 08:24:34",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261203_97ba8a9190.png",
+        "output/_work_carousel_feed/ai/ai_20261203_87ac20a022.png",
+        "output/_work_carousel_feed/ai/ai_20261203_d34d22b4c1.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261013_person-looking-at-smartphone-screen-conf.png",
+        "assets/images/ai/ai_20261102_diabetes-medicine-pharmacy.png",
+        "assets/images/ai/ai_20261108_melatonin-bottle-pill-tablet.png",
+        "assets/images/ai/ai_20261121_person-checking-smartphone-label.png",
+        "assets/images/ai/ai_20260831_medical-prescription-pen-pharmacy.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-03 08:25:41",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

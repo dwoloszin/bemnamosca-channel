@@ -113,7 +113,8 @@
     "anvisasuspendespraydemelatoninaeoutrossuplementos": 1795951187.1627164,
     "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508,
     "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa": 1796124598.955228,
-    "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa": 1796210739.71581
+    "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa": 1796210739.71581,
+    "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho": 1796297187.5728502
   },
   "entries": [
     {
@@ -2996,6 +2997,29 @@
             "que",
             "servem",
             "suplementos"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796297187.5728502,
+      "date": "2026-12-03 08:26",
+      "kind": "carousel",
+      "title": "Suplemento barato pode sair muito caro",
+      "stories": [
+        {
+          "key": "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho",
+          "title": "Anvisa manda apreender todos os suplementos da loja Four Fitness, na Shopee",
+          "tokens": [
+            "anvisa",
+            "apreender",
+            "fitness",
+            "four",
+            "loja",
+            "manda",
+            "shopee",
+            "suplementos",
+            "todos"
           ]
         }
       ]
