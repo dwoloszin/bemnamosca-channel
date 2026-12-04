@@ -114,7 +114,8 @@
     "anvisaaprovaprimeirasemaglutidasintticaparaperdadepesogovern": 1796037901.4254508,
     "suplementoscomcolgenosilcioefenogregodamuwizsoproibidospelaa": 1796124598.955228,
     "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa": 1796210739.71581,
-    "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho": 1796297187.5728502
+    "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho": 1796297187.5728502,
+    "anvisaaprovaohyrnuodabayerparacncerdepulmocommutaonogeneher2": 1796383274.8252041
   },
   "entries": [
     {
@@ -3020,6 +3021,32 @@
             "shopee",
             "suplementos",
             "todos"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796383274.8252041,
+      "date": "2026-12-04 08:21",
+      "kind": "carousel",
+      "title": "Novo rem\u00e9dio aprovado pela Anvisa",
+      "stories": [
+        {
+          "key": "anvisaaprovaohyrnuodabayerparacncerdepulmocommutaonogeneher2",
+          "title": "Anvisa aprova o Hyrnuo, da Bayer, para c\u00e2ncer de pulm\u00e3o com muta\u00e7\u00e3o no gene HER2 - Agora RN",
+          "tokens": [
+            "agora",
+            "anvisa",
+            "aprova",
+            "bayer",
+            "com",
+            "gene",
+            "her2",
+            "hyrnuo",
+            "muta",
+            "ncer",
+            "para",
+            "pulm"
           ]
         }
       ]
