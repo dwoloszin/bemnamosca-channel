@@ -177,8 +177,8 @@
       "last": "2026-12-04 08:19:16"
     },
     "assets/music/bed_modern_pop.mp3": {
-      "uses": 27,
-      "last": "2026-12-01 08:29:03"
+      "uses": 28,
+      "last": "2026-12-05 08:16:49"
     },
     "output/_work_carousel_feed/ai/ai_20260822_b6a78e4b37.png": {
       "uses": 1,
@@ -597,12 +597,12 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_creatina_now_foods.jpg": {
-      "uses": 6,
-      "last": "2026-11-27 08:17:36"
+      "uses": 7,
+      "last": "2026-12-05 08:15:20"
     },
     "img-channel/vertical/app_creatina_dymatize.jpg": {
-      "uses": 6,
-      "last": "2026-11-27 08:17:36"
+      "uses": 7,
+      "last": "2026-12-05 08:15:20"
     },
     "output/_work_carousel_feed/pexels/66ae94f3c8a5293c.jpg": {
       "uses": 4,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 35,
-      "last": "2026-12-03 08:24:34"
+      "uses": 36,
+      "last": "2026-12-05 08:15:20"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1953,8 +1953,8 @@
       "last": "2026-11-16 08:22:44"
     },
     "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg": {
-      "uses": 2,
-      "last": "2026-12-02 08:23:32"
+      "uses": 3,
+      "last": "2026-12-05 08:15:20"
     },
     "assets/images/ai/ai_20260920_banned-product-pharmacy-shelf.png": {
       "uses": 1,
@@ -2403,6 +2403,30 @@
     "assets/images/ai/ai_20260822_medicine-box-pharmacy.png": {
       "uses": 1,
       "last": "2026-12-04 08:17:51"
+    },
+    "output/_work_carousel_feed/ai/ai_20261205_fe0302511a.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
+    },
+    "output/_work_carousel_feed/ai/ai_20261205_58cb56465e.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
+    },
+    "output/_work_carousel_feed/ai/ai_20261205_ecb96ea550.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
+    },
+    "assets/images/ai/ai_20260913_reading-nutrition-label-supplement.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
+    },
+    "assets/images/ai/ai_20260914_preworkout-supplement-label-container.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
+    },
+    "assets/images/ai/ai_20261203_person-looking-at-smartphone-screen.png": {
+      "uses": 1,
+      "last": "2026-12-05 08:15:20"
     }
   },
   "log": [
@@ -5004,6 +5028,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_energetic_clap.mp3"
+    },
+    {
+      "time": "2026-12-05 08:15:20",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261205_fe0302511a.png",
+        "output/_work_carousel_feed/ai/ai_20261205_58cb56465e.png",
+        "output/_work_carousel_feed/ai/ai_20261205_ecb96ea550.png",
+        "img-channel/vertical/app_creatina_now_foods.jpg",
+        "img-channel/vertical/app_creatina_dymatize.jpg",
+        "assets/images/ai/ai_20260913_reading-nutrition-label-supplement.png",
+        "assets/images/ai/ai_20260914_preworkout-supplement-label-container.png",
+        "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261203_person-looking-at-smartphone-screen.png"
+      ]
+    },
+    {
+      "time": "2026-12-05 08:16:49",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_modern_pop.mp3"
     }
   ]
 }
