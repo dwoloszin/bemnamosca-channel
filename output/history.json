@@ -116,7 +116,8 @@
     "suplementosalimentaresoquesoparaqueservemequaismarcasaanvisa": 1796210739.71581,
     "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho": 1796297187.5728502,
     "anvisaaprovaohyrnuodabayerparacncerdepulmocommutaonogeneher2": 1796383274.8252041,
-    "creatinanosparaquemfazacademiaosbenefciosquejtmcomprovaoeque": 1796469470.7225943
+    "creatinanosparaquemfazacademiaosbenefciosquejtmcomprovaoeque": 1796469470.7225943,
+    "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola": 1796555899.3356667
   },
   "entries": [
     {
@@ -3074,6 +3075,31 @@
             "que",
             "quem",
             "tua"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796555899.3356667,
+      "date": "2026-12-06 08:18",
+      "kind": "carousel",
+      "title": "2 MIL KITS DE PROTETOR DISTRIBU\u00cdDOS",
+      "stories": [
+        {
+          "key": "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola",
+          "title": "C\u00e2ncer de pele: campanha na Paulista distribui 2 mil kits de protetor solar - CNN Brasil",
+          "tokens": [
+            "brasil",
+            "campanha",
+            "cnn",
+            "distribui",
+            "kits",
+            "mil",
+            "ncer",
+            "paulista",
+            "pele",
+            "protetor",
+            "solar"
           ]
         }
       ]

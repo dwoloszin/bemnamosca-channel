@@ -165,8 +165,8 @@
       "last": "2026-08-20 10:03:11"
     },
     "assets/music/bed_calm_piano.mp3": {
-      "uses": 28,
-      "last": "2026-12-02 08:24:36"
+      "uses": 29,
+      "last": "2026-12-06 08:17:17"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
       "uses": 28,
@@ -1061,12 +1061,12 @@
       "last": "2026-10-20 08:24:29"
     },
     "img-channel/vertical/app_creme_hidratante_clinique.jpg": {
-      "uses": 3,
-      "last": "2026-10-20 08:24:29"
+      "uses": 4,
+      "last": "2026-12-06 08:16:08"
     },
     "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg": {
-      "uses": 3,
-      "last": "2026-10-20 08:24:29"
+      "uses": 4,
+      "last": "2026-12-06 08:16:08"
     },
     "output/_work_carousel_feed/pexels/0ba498c8c2fcbe63.jpg": {
       "uses": 1,
@@ -1081,8 +1081,8 @@
       "last": "2026-10-04 10:10:32"
     },
     "img-channel/vertical/app_vichy_protetor_solar.jpg": {
-      "uses": 1,
-      "last": "2026-10-04 10:10:32"
+      "uses": 2,
+      "last": "2026-12-06 08:16:08"
     },
     "output/_work_carousel_feed/pexels/e1a88c3e35a400a8.jpg": {
       "uses": 1,
@@ -1981,8 +1981,8 @@
       "last": "2026-11-25 08:17:21"
     },
     "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png": {
-      "uses": 3,
-      "last": "2026-12-01 08:27:43"
+      "uses": 4,
+      "last": "2026-12-06 08:16:08"
     },
     "assets/images/ai/ai_20261026_person-looking-at-smartphone.png": {
       "uses": 2,
@@ -2425,8 +2425,28 @@
       "last": "2026-12-05 08:15:20"
     },
     "assets/images/ai/ai_20261203_person-looking-at-smartphone-screen.png": {
+      "uses": 2,
+      "last": "2026-12-06 08:16:08"
+    },
+    "output/_work_carousel_feed/ai/ai_20261206_dfecee3961.png": {
       "uses": 1,
-      "last": "2026-12-05 08:15:20"
+      "last": "2026-12-06 08:16:08"
+    },
+    "output/_work_carousel_feed/ai/ai_20261206_b59f3c087d.png": {
+      "uses": 1,
+      "last": "2026-12-06 08:16:08"
+    },
+    "output/_work_carousel_feed/ai/ai_20261206_283bd0f58c.png": {
+      "uses": 1,
+      "last": "2026-12-06 08:16:08"
+    },
+    "assets/images/ai/ai_20260915_person-reading-label-pill-bottle.png": {
+      "uses": 1,
+      "last": "2026-12-06 08:16:08"
+    },
+    "assets/images/ai/ai_20261011_senior-person-workout-gym.png": {
+      "uses": 1,
+      "last": "2026-12-06 08:16:08"
     }
   },
   "log": [
@@ -5050,6 +5070,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_modern_pop.mp3"
+    },
+    {
+      "time": "2026-12-06 08:16:08",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261206_dfecee3961.png",
+        "output/_work_carousel_feed/ai/ai_20261206_b59f3c087d.png",
+        "output/_work_carousel_feed/ai/ai_20261206_283bd0f58c.png",
+        "img-channel/vertical/app_vichy_protetor_solar.jpg",
+        "img-channel/vertical/app_creme_hidratante_clinique.jpg",
+        "assets/images/ai/ai_20260915_person-reading-label-pill-bottle.png",
+        "assets/images/ai/ai_20261011_senior-person-workout-gym.png",
+        "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png",
+        "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg",
+        "assets/images/ai/ai_20261203_person-looking-at-smartphone-screen.png"
+      ]
+    },
+    {
+      "time": "2026-12-06 08:17:17",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_calm_piano.mp3"
     }
   ]
 }
