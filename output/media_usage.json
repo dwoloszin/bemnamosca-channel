@@ -169,8 +169,8 @@
       "last": "2026-12-06 08:17:17"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 28,
-      "last": "2026-12-03 08:25:41"
+      "uses": 29,
+      "last": "2026-12-07 08:19:55"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 28,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 36,
-      "last": "2026-12-05 08:15:20"
+      "uses": 37,
+      "last": "2026-12-07 08:18:21"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -2277,8 +2277,8 @@
       "last": "2026-11-29 08:17:20"
     },
     "assets/images/ai/ai_20261122_person-checking-price-tag-store.png": {
-      "uses": 1,
-      "last": "2026-11-29 08:17:20"
+      "uses": 2,
+      "last": "2026-12-07 08:18:21"
     },
     "output/_work_carousel_feed/ai/ai_20261130_2905ed80d5.png": {
       "uses": 1,
@@ -2447,6 +2447,34 @@
     "assets/images/ai/ai_20261011_senior-person-workout-gym.png": {
       "uses": 1,
       "last": "2026-12-06 08:16:08"
+    },
+    "output/_work_carousel_feed/ai/ai_20261207_0d1b60e404.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "output/_work_carousel_feed/ai/ai_20261207_fd28b6f56d.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "output/_work_carousel_feed/ai/ai_20261207_01976a6a43.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "assets/images/ai/ai_20261201_person-looking-at-pharmacy-shelf.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "assets/images/ai/ai_20261030_pharmacy-health-inspector-regulation.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "assets/images/ai/ai_20261203_thoughtful-person-holding-pill-bottle.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
+    },
+    "assets/images/ai/ai_20261011_older-person-holding-supplement.png": {
+      "uses": 1,
+      "last": "2026-12-07 08:18:21"
     }
   },
   "log": [
@@ -5092,6 +5120,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-07 08:18:21",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261207_0d1b60e404.png",
+        "output/_work_carousel_feed/ai/ai_20261207_fd28b6f56d.png",
+        "output/_work_carousel_feed/ai/ai_20261207_01976a6a43.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261201_person-looking-at-pharmacy-shelf.png",
+        "assets/images/ai/ai_20261030_pharmacy-health-inspector-regulation.png",
+        "assets/images/ai/ai_20261203_thoughtful-person-holding-pill-bottle.png",
+        "assets/images/ai/ai_20261011_older-person-holding-supplement.png",
+        "assets/images/ai/ai_20261122_person-checking-price-tag-store.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-07 08:19:55",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

@@ -117,7 +117,8 @@
     "anvisamandaapreendertodosossuplementosdalojafourfitnessnasho": 1796297187.5728502,
     "anvisaaprovaohyrnuodabayerparacncerdepulmocommutaonogeneher2": 1796383274.8252041,
     "creatinanosparaquemfazacademiaosbenefciosquejtmcomprovaoeque": 1796469470.7225943,
-    "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola": 1796555899.3356667
+    "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola": 1796555899.3356667,
+    "anvisadeterminaapreensoeprobevendaeusodossuplementosvicicury": 1796642450.1959043
   },
   "entries": [
     {
@@ -3100,6 +3101,30 @@
             "pele",
             "protetor",
             "solar"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796642450.1959043,
+      "date": "2026-12-07 08:20",
+      "kind": "carousel",
+      "title": "Suplementos proibidos pela Anvisa hoje",
+      "stories": [
+        {
+          "key": "anvisadeterminaapreensoeprobevendaeusodossuplementosvicicury",
+          "title": "Anvisa determina apreens\u00e3o e pro\u00edbe venda e uso dos suplementos Vicicury e Gastryzen",
+          "tokens": [
+            "anvisa",
+            "apreens",
+            "determina",
+            "dos",
+            "gastryzen",
+            "pro",
+            "suplementos",
+            "uso",
+            "venda",
+            "vicicury"
           ]
         }
       ]
