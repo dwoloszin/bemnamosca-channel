@@ -119,7 +119,8 @@
     "creatinanosparaquemfazacademiaosbenefciosquejtmcomprovaoeque": 1796469470.7225943,
     "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola": 1796555899.3356667,
     "anvisadeterminaapreensoeprobevendaeusodossuplementosvicicury": 1796642450.1959043,
-    "comissodebatereajustemdiode24nospreosdeinsumosusadosnotratam": 1796728823.9293504
+    "comissodebatereajustemdiode24nospreosdeinsumosusadosnotratam": 1796728823.9293504,
+    "libbsrecebeaprovaodaanvisaparavendercanetadesemaglutidanobra": 1796815366.6459239
   },
   "entries": [
     {
@@ -3150,6 +3151,31 @@
             "reajuste",
             "tratamento",
             "usados"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796815366.6459239,
+      "date": "2026-12-09 08:22",
+      "kind": "carousel",
+      "title": "Nova semaglutida aprovada no Brasil",
+      "stories": [
+        {
+          "key": "libbsrecebeaprovaodaanvisaparavendercanetadesemaglutidanobra",
+          "title": "Libbs recebe aprova\u00e7\u00e3o da Anvisa para vender caneta de semaglutida no Brasil - Jornal na Net",
+          "tokens": [
+            "anvisa",
+            "aprova",
+            "brasil",
+            "caneta",
+            "jornal",
+            "libbs",
+            "net",
+            "para",
+            "recebe",
+            "semaglutida",
+            "vender"
           ]
         }
       ]

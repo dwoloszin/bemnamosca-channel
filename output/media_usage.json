@@ -1,8 +1,8 @@
 {
   "usage": {
     "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg": {
-      "uses": 67,
-      "last": "2026-12-08 08:18:29"
+      "uses": 68,
+      "last": "2026-12-09 08:20:22"
     },
     "img-channel/vertical/Screenshot_20260814_204045_Chrome.jpg": {
       "uses": 2,
@@ -21,8 +21,8 @@
       "last": "2026-08-16 11:19:23"
     },
     "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg": {
-      "uses": 67,
-      "last": "2026-12-08 08:18:29"
+      "uses": 68,
+      "last": "2026-12-09 08:20:22"
     },
     "img-channel/vertical/Screenshot_20260814_203512_Chrome.jpg": {
       "uses": 1,
@@ -33,8 +33,8 @@
       "last": "2026-08-19 10:02:38"
     },
     "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg": {
-      "uses": 67,
-      "last": "2026-12-08 08:18:29"
+      "uses": 68,
+      "last": "2026-12-09 08:20:22"
     },
     "img-channel/vertical/Screenshot_20260814_203917_Chrome.jpg": {
       "uses": 2,
@@ -133,8 +133,8 @@
       "last": "2026-08-18 10:04:54"
     },
     "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg": {
-      "uses": 68,
-      "last": "2026-12-08 08:18:29"
+      "uses": 69,
+      "last": "2026-12-09 08:20:22"
     },
     "output/_work_carousel_feed/pexels/cf83bda8486aa8eb.jpg": {
       "uses": 15,
@@ -177,8 +177,8 @@
       "last": "2026-12-08 08:19:23"
     },
     "assets/music/bed_modern_pop.mp3": {
-      "uses": 28,
-      "last": "2026-12-05 08:16:49"
+      "uses": 29,
+      "last": "2026-12-09 08:21:46"
     },
     "output/_work_carousel_feed/ai/ai_20260822_b6a78e4b37.png": {
       "uses": 1,
@@ -2499,6 +2499,30 @@
     "assets/images/ai/ai_20261013_pharmacy-counter-medicine-receipt.png": {
       "uses": 1,
       "last": "2026-12-08 08:18:29"
+    },
+    "output/_work_carousel_feed/ai/ai_20261209_2d562d25f6.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
+    },
+    "output/_work_carousel_feed/ai/ai_20261209_e951fdc4e2.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
+    },
+    "output/_work_carousel_feed/ai/ai_20261209_9973d676ce.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
+    },
+    "assets/images/ai/ai_20260831_pharmacy-medicine-box-shelf.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
+    },
+    "assets/images/ai/ai_20260929_medicine-approval-document.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
+    },
+    "assets/images/ai/ai_20261206_person-comparing-pharmacy-prices.png": {
+      "uses": 1,
+      "last": "2026-12-09 08:20:22"
     }
   },
   "log": [
@@ -5188,6 +5212,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_energetic_clap.mp3"
+    },
+    {
+      "time": "2026-12-09 08:20:22",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261209_2d562d25f6.png",
+        "output/_work_carousel_feed/ai/ai_20261209_e951fdc4e2.png",
+        "output/_work_carousel_feed/ai/ai_20261209_9973d676ce.png",
+        "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg",
+        "assets/images/ai/ai_20260831_pharmacy-medicine-box-shelf.png",
+        "assets/images/ai/ai_20260929_medicine-approval-document.png",
+        "assets/images/ai/ai_20261206_person-comparing-pharmacy-prices.png",
+        "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-09 08:21:46",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_modern_pop.mp3"
     }
   ]
 }
