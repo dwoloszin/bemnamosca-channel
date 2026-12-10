@@ -120,7 +120,8 @@
     "cncerdepelecampanhanapaulistadistribui2milkitsdeprotetorsola": 1796555899.3356667,
     "anvisadeterminaapreensoeprobevendaeusodossuplementosvicicury": 1796642450.1959043,
     "comissodebatereajustemdiode24nospreosdeinsumosusadosnotratam": 1796728823.9293504,
-    "libbsrecebeaprovaodaanvisaparavendercanetadesemaglutidanobra": 1796815366.6459239
+    "libbsrecebeaprovaodaanvisaparavendercanetadesemaglutidanobra": 1796815366.6459239,
+    "protetorsolarprevinecncerdepeleparaquemtrabalhaouseexercitaa": 1796901764.8823986
   },
   "entries": [
     {
@@ -3176,6 +3177,34 @@
             "recebe",
             "semaglutida",
             "vender"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1796901764.8823986,
+      "date": "2026-12-10 08:22",
+      "kind": "carousel",
+      "title": "Protetor solar \u00e9 item de sa\u00fade",
+      "stories": [
+        {
+          "key": "protetorsolarprevinecncerdepeleparaquemtrabalhaouseexercitaa",
+          "title": "Protetor solar previne c\u00e2ncer de pele para quem trabalha ou se exercita ao ar livre, saiba quando reaplicar - O GLOBO",
+          "tokens": [
+            "exercita",
+            "globo",
+            "livre",
+            "ncer",
+            "para",
+            "pele",
+            "previne",
+            "protetor",
+            "quando",
+            "quem",
+            "reaplicar",
+            "saiba",
+            "solar",
+            "trabalha"
           ]
         }
       ]
