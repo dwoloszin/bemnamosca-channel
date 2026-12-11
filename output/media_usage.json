@@ -1,8 +1,8 @@
 {
   "usage": {
     "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg": {
-      "uses": 68,
-      "last": "2026-12-09 08:20:22"
+      "uses": 69,
+      "last": "2026-12-11 08:26:56"
     },
     "img-channel/vertical/Screenshot_20260814_204045_Chrome.jpg": {
       "uses": 2,
@@ -21,8 +21,8 @@
       "last": "2026-08-16 11:19:23"
     },
     "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg": {
-      "uses": 68,
-      "last": "2026-12-09 08:20:22"
+      "uses": 69,
+      "last": "2026-12-11 08:26:56"
     },
     "img-channel/vertical/Screenshot_20260814_203512_Chrome.jpg": {
       "uses": 1,
@@ -33,8 +33,8 @@
       "last": "2026-08-19 10:02:38"
     },
     "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg": {
-      "uses": 68,
-      "last": "2026-12-09 08:20:22"
+      "uses": 69,
+      "last": "2026-12-11 08:26:56"
     },
     "img-channel/vertical/Screenshot_20260814_203917_Chrome.jpg": {
       "uses": 2,
@@ -133,8 +133,8 @@
       "last": "2026-08-18 10:04:54"
     },
     "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg": {
-      "uses": 69,
-      "last": "2026-12-09 08:20:22"
+      "uses": 70,
+      "last": "2026-12-11 08:26:56"
     },
     "output/_work_carousel_feed/pexels/cf83bda8486aa8eb.jpg": {
       "uses": 15,
@@ -169,8 +169,8 @@
       "last": "2026-12-10 08:21:44"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 29,
-      "last": "2026-12-07 08:19:55"
+      "uses": 30,
+      "last": "2026-12-11 08:28:15"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 29,
@@ -1953,8 +1953,8 @@
       "last": "2026-11-16 08:22:44"
     },
     "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg": {
-      "uses": 4,
-      "last": "2026-12-10 08:20:03"
+      "uses": 5,
+      "last": "2026-12-11 08:26:56"
     },
     "assets/images/ai/ai_20260920_banned-product-pharmacy-shelf.png": {
       "uses": 1,
@@ -2325,8 +2325,8 @@
       "last": "2026-12-01 08:27:43"
     },
     "assets/images/ai/ai_20261009_older-person-holding-supplement-jar.png": {
-      "uses": 1,
-      "last": "2026-12-01 08:27:43"
+      "uses": 2,
+      "last": "2026-12-11 08:26:56"
     },
     "output/_work_carousel_feed/ai/ai_20261202_ad67fe517a.png": {
       "uses": 1,
@@ -2543,6 +2543,22 @@
     "assets/images/ai/ai_20260909_pharmacy-shelf-medicine-boxes.png": {
       "uses": 1,
       "last": "2026-12-10 08:20:03"
+    },
+    "output/_work_carousel_feed/ai/ai_20261211_3c5aab5254.png": {
+      "uses": 1,
+      "last": "2026-12-11 08:26:56"
+    },
+    "output/_work_carousel_feed/ai/ai_20261211_3554f0e6b9.png": {
+      "uses": 1,
+      "last": "2026-12-11 08:26:56"
+    },
+    "output/_work_carousel_feed/ai/ai_20261211_13e38fd22a.png": {
+      "uses": 1,
+      "last": "2026-12-11 08:26:56"
+    },
+    "assets/images/ai/ai_20261128_elderly-woman-holding-prescription-cost.png": {
+      "uses": 1,
+      "last": "2026-12-11 08:26:56"
     }
   },
   "log": [
@@ -5276,6 +5292,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-11 08:26:56",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261211_3c5aab5254.png",
+        "output/_work_carousel_feed/ai/ai_20261211_3554f0e6b9.png",
+        "output/_work_carousel_feed/ai/ai_20261211_13e38fd22a.png",
+        "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg",
+        "assets/images/ai/ai_20261009_older-person-holding-supplement-jar.png",
+        "assets/images/ai/ai_20261128_elderly-woman-holding-prescription-cost.png",
+        "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg",
+        "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-11 08:28:15",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }
