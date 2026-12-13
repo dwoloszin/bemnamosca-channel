@@ -123,7 +123,8 @@
     "libbsrecebeaprovaodaanvisaparavendercanetadesemaglutidanobra": 1796815366.6459239,
     "protetorsolarprevinecncerdepeleparaquemtrabalhaouseexercitaa": 1796901764.8823986,
     "donadoozempicpedeanvisaregistrodecanetaparacompetircomomounj": 1796988594.3978813,
-    "anvisadeterminarecolhimentodesuplementosalimentaresdamarcato": 1797074440.3123071
+    "anvisadeterminarecolhimentodesuplementosalimentaresdamarcato": 1797074440.3123071,
+    "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634
   },
   "entries": [
     {
@@ -3263,6 +3264,27 @@
             "sem",
             "suplementos",
             "tomix"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797160901.2015634,
+      "date": "2026-12-13 08:21",
+      "kind": "carousel",
+      "title": "Cinco novos tratamentos no seu plano?",
+      "stories": [
+        {
+          "key": "ansdiscutecincopropostasdecoberturapelosplanosdesade",
+          "title": "ANS discute cinco propostas de cobertura pelos planos de sa\u00fade",
+          "tokens": [
+            "ans",
+            "cinco",
+            "cobertura",
+            "discute",
+            "pelos",
+            "planos",
+            "propostas"
           ]
         }
       ]

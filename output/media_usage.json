@@ -1,8 +1,8 @@
 {
   "usage": {
     "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg": {
-      "uses": 69,
-      "last": "2026-12-11 08:26:56"
+      "uses": 70,
+      "last": "2026-12-13 08:19:39"
     },
     "img-channel/vertical/Screenshot_20260814_204045_Chrome.jpg": {
       "uses": 2,
@@ -21,8 +21,8 @@
       "last": "2026-08-16 11:19:23"
     },
     "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg": {
-      "uses": 69,
-      "last": "2026-12-11 08:26:56"
+      "uses": 70,
+      "last": "2026-12-13 08:19:39"
     },
     "img-channel/vertical/Screenshot_20260814_203512_Chrome.jpg": {
       "uses": 1,
@@ -33,8 +33,8 @@
       "last": "2026-08-19 10:02:38"
     },
     "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg": {
-      "uses": 69,
-      "last": "2026-12-11 08:26:56"
+      "uses": 70,
+      "last": "2026-12-13 08:19:39"
     },
     "img-channel/vertical/Screenshot_20260814_203917_Chrome.jpg": {
       "uses": 2,
@@ -133,8 +133,8 @@
       "last": "2026-08-18 10:04:54"
     },
     "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg": {
-      "uses": 70,
-      "last": "2026-12-11 08:26:56"
+      "uses": 71,
+      "last": "2026-12-13 08:19:39"
     },
     "output/_work_carousel_feed/pexels/cf83bda8486aa8eb.jpg": {
       "uses": 15,
@@ -177,8 +177,8 @@
       "last": "2026-12-12 08:19:45"
     },
     "assets/music/bed_modern_pop.mp3": {
-      "uses": 29,
-      "last": "2026-12-09 08:21:46"
+      "uses": 30,
+      "last": "2026-12-13 08:20:44"
     },
     "output/_work_carousel_feed/ai/ai_20260822_b6a78e4b37.png": {
       "uses": 1,
@@ -2591,6 +2591,30 @@
     "assets/images/ai/ai_20261210_person-holding-pharmacy-receipt.png": {
       "uses": 1,
       "last": "2026-12-12 08:18:40"
+    },
+    "output/_work_carousel_feed/ai/ai_20261213_99f34b89c7.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
+    },
+    "output/_work_carousel_feed/ai/ai_20261213_c40cc9b880.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
+    },
+    "output/_work_carousel_feed/ai/ai_20261213_9e7ed6aa1d.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
+    },
+    "assets/images/ai/ai_20261119_person-looking-at-health-insurance-docum.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
+    },
+    "assets/images/ai/ai_20261121_medical-regulatory-document.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
+    },
+    "assets/images/ai/ai_20260904_person-looking-at-pharmacy-receipt.png": {
+      "uses": 1,
+      "last": "2026-12-13 08:19:39"
     }
   },
   "log": [
@@ -5368,6 +5392,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_energetic_clap.mp3"
+    },
+    {
+      "time": "2026-12-13 08:19:39",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261213_99f34b89c7.png",
+        "output/_work_carousel_feed/ai/ai_20261213_c40cc9b880.png",
+        "output/_work_carousel_feed/ai/ai_20261213_9e7ed6aa1d.png",
+        "img-channel/vertical/Screenshot_20260815_142615_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg",
+        "assets/images/ai/ai_20261119_person-looking-at-health-insurance-docum.png",
+        "assets/images/ai/ai_20261121_medical-regulatory-document.png",
+        "assets/images/ai/ai_20260904_person-looking-at-pharmacy-receipt.png",
+        "img-channel/vertical/Screenshot_20260814_210030_Chrome.jpg",
+        "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-13 08:20:44",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_modern_pop.mp3"
     }
   ]
 }
