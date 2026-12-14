@@ -165,8 +165,8 @@
       "last": "2026-08-20 10:03:11"
     },
     "assets/music/bed_calm_piano.mp3": {
-      "uses": 30,
-      "last": "2026-12-10 08:21:44"
+      "uses": 31,
+      "last": "2026-12-14 08:27:22"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
       "uses": 30,
@@ -597,12 +597,12 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_creatina_now_foods.jpg": {
-      "uses": 7,
-      "last": "2026-12-05 08:15:20"
+      "uses": 8,
+      "last": "2026-12-14 08:26:25"
     },
     "img-channel/vertical/app_creatina_dymatize.jpg": {
-      "uses": 7,
-      "last": "2026-12-05 08:15:20"
+      "uses": 8,
+      "last": "2026-12-14 08:26:25"
     },
     "output/_work_carousel_feed/pexels/66ae94f3c8a5293c.jpg": {
       "uses": 4,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 38,
-      "last": "2026-12-12 08:18:40"
+      "uses": 39,
+      "last": "2026-12-14 08:26:25"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1837,8 +1837,8 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_colageno_dermup.jpg": {
-      "uses": 2,
-      "last": "2026-12-01 08:27:43"
+      "uses": 3,
+      "last": "2026-12-14 08:26:25"
     },
     "output/_work_carousel_feed/pexels/8fbdaa46dc11e475.jpg": {
       "uses": 1,
@@ -2615,6 +2615,30 @@
     "assets/images/ai/ai_20260904_person-looking-at-pharmacy-receipt.png": {
       "uses": 1,
       "last": "2026-12-13 08:19:39"
+    },
+    "output/_work_carousel_feed/ai/ai_20261214_0c01f2ba84.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
+    },
+    "output/_work_carousel_feed/ai/ai_20261214_aa3d98e006.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
+    },
+    "output/_work_carousel_feed/ai/ai_20261214_e5e4bcd13c.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
+    },
+    "assets/images/ai/ai_20261127_creatine-supplement-jar-shelf.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
+    },
+    "assets/images/ai/ai_20261026_government-warning-sign.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
+    },
+    "assets/images/ai/ai_20261126_person-looking-worried-at-receipt.png": {
+      "uses": 1,
+      "last": "2026-12-14 08:26:25"
     }
   },
   "log": [
@@ -5414,6 +5438,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_modern_pop.mp3"
+    },
+    {
+      "time": "2026-12-14 08:26:25",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261214_0c01f2ba84.png",
+        "output/_work_carousel_feed/ai/ai_20261214_aa3d98e006.png",
+        "output/_work_carousel_feed/ai/ai_20261214_e5e4bcd13c.png",
+        "img-channel/vertical/app_colageno_dermup.jpg",
+        "img-channel/vertical/app_creatina_dymatize.jpg",
+        "assets/images/ai/ai_20261127_creatine-supplement-jar-shelf.png",
+        "assets/images/ai/ai_20261026_government-warning-sign.png",
+        "assets/images/ai/ai_20261126_person-looking-worried-at-receipt.png",
+        "img-channel/vertical/app_creatina_now_foods.jpg",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-14 08:27:22",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_calm_piano.mp3"
     }
   ]
 }

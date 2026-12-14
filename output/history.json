@@ -124,7 +124,8 @@
     "protetorsolarprevinecncerdepeleparaquemtrabalhaouseexercitaa": 1796901764.8823986,
     "donadoozempicpedeanvisaregistrodecanetaparacompetircomomounj": 1796988594.3978813,
     "anvisadeterminarecolhimentodesuplementosalimentaresdamarcato": 1797074440.3123071,
-    "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634
+    "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634,
+    "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568
   },
   "entries": [
     {
@@ -3285,6 +3286,31 @@
             "pelos",
             "planos",
             "propostas"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797247705.3568568,
+      "date": "2026-12-14 08:28",
+      "kind": "carousel",
+      "title": "Suplementos suspensos pela Anvisa hoje",
+      "stories": [
+        {
+          "key": "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam",
+          "title": "Creatina, col\u00e1geno e outros suplementos s\u00e3o suspensos pela Anvisa; saiba marca afetada",
+          "tokens": [
+            "afetada",
+            "anvisa",
+            "col",
+            "creatina",
+            "geno",
+            "marca",
+            "outros",
+            "pela",
+            "saiba",
+            "suplementos",
+            "suspensos"
           ]
         }
       ]
