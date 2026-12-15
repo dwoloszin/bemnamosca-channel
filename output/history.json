@@ -125,7 +125,8 @@
     "donadoozempicpedeanvisaregistrodecanetaparacompetircomomounj": 1796988594.3978813,
     "anvisadeterminarecolhimentodesuplementosalimentaresdamarcato": 1797074440.3123071,
     "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634,
-    "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568
+    "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568,
+    "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257
   },
   "entries": [
     {
@@ -3311,6 +3312,31 @@
             "saiba",
             "suplementos",
             "suspensos"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797333942.9996257,
+      "date": "2026-12-15 08:25",
+      "kind": "carousel",
+      "title": "Rem\u00e9dio caro no or\u00e7amento?",
+      "stories": [
+        {
+          "key": "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu",
+          "title": "Novo medicamento contra hemofilia A \u00e9 aprovado pela Anvisa; saiba como funciona - Aratu On",
+          "tokens": [
+            "anvisa",
+            "aprovado",
+            "aratu",
+            "como",
+            "contra",
+            "funciona",
+            "hemofilia",
+            "medicamento",
+            "novo",
+            "pela",
+            "saiba"
           ]
         }
       ]
