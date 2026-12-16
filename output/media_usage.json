@@ -173,8 +173,8 @@
       "last": "2026-12-15 08:24:42"
     },
     "assets/music/bed_energetic_clap.mp3": {
-      "uses": 30,
-      "last": "2026-12-12 08:19:45"
+      "uses": 31,
+      "last": "2026-12-16 08:18:40"
     },
     "assets/music/bed_modern_pop.mp3": {
       "uses": 30,
@@ -1061,12 +1061,12 @@
       "last": "2026-10-20 08:24:29"
     },
     "img-channel/vertical/app_creme_hidratante_clinique.jpg": {
-      "uses": 5,
-      "last": "2026-12-10 08:20:03"
+      "uses": 6,
+      "last": "2026-12-16 08:17:48"
     },
     "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg": {
-      "uses": 5,
-      "last": "2026-12-10 08:20:03"
+      "uses": 6,
+      "last": "2026-12-16 08:17:48"
     },
     "output/_work_carousel_feed/pexels/0ba498c8c2fcbe63.jpg": {
       "uses": 1,
@@ -2585,8 +2585,8 @@
       "last": "2026-12-12 08:18:40"
     },
     "assets/images/ai/ai_20261211_pharmacy-price-tag-comparison.png": {
-      "uses": 1,
-      "last": "2026-12-12 08:18:40"
+      "uses": 2,
+      "last": "2026-12-16 08:17:48"
     },
     "assets/images/ai/ai_20261210_person-holding-pharmacy-receipt.png": {
       "uses": 1,
@@ -2659,6 +2659,34 @@
     "assets/images/ai/ai_20261029_low-income-family-medicine.png": {
       "uses": 1,
       "last": "2026-12-15 08:23:28"
+    },
+    "output/_work_carousel_feed/ai/ai_20261216_a96f362260.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "output/_work_carousel_feed/ai/ai_20261216_0352b9d69a.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "output/_work_carousel_feed/ai/ai_20261216_a25f980668.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "assets/images/ai/ai_20261210_outdoor-worker-applying-sunscreen.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "assets/images/ai/ai_20261006_pharmacy-shelf-skincare.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "assets/images/ai/ai_20261124_family-budget-checking-pharmacy-receipt.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
+    },
+    "assets/images/ai/ai_20261212_worried-person-reading-medicine-label-co.png": {
+      "uses": 1,
+      "last": "2026-12-16 08:17:48"
     }
   },
   "log": [
@@ -5502,6 +5530,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_upbeat_acoustic.mp3"
+    },
+    {
+      "time": "2026-12-16 08:17:48",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261216_a96f362260.png",
+        "output/_work_carousel_feed/ai/ai_20261216_0352b9d69a.png",
+        "output/_work_carousel_feed/ai/ai_20261216_a25f980668.png",
+        "img-channel/vertical/app_creme_hidratante_clinique.jpg",
+        "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg",
+        "assets/images/ai/ai_20261210_outdoor-worker-applying-sunscreen.png",
+        "assets/images/ai/ai_20261006_pharmacy-shelf-skincare.png",
+        "assets/images/ai/ai_20261124_family-budget-checking-pharmacy-receipt.png",
+        "assets/images/ai/ai_20261211_pharmacy-price-tag-comparison.png",
+        "assets/images/ai/ai_20261212_worried-person-reading-medicine-label-co.png"
+      ]
+    },
+    {
+      "time": "2026-12-16 08:18:40",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_energetic_clap.mp3"
     }
   ]
 }

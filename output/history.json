@@ -126,7 +126,8 @@
     "anvisadeterminarecolhimentodesuplementosalimentaresdamarcato": 1797074440.3123071,
     "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634,
     "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568,
-    "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257
+    "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257,
+    "anvisadefinenovasregrasparausodotermomanchaemcosmticos": 1797419986.8242817
   },
   "entries": [
     {
@@ -3337,6 +3338,30 @@
             "novo",
             "pela",
             "saiba"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797419986.8242817,
+      "date": "2026-12-16 08:19",
+      "kind": "carousel",
+      "title": "Creme caro n\u00e3o \u00e9 rem\u00e9dio",
+      "stories": [
+        {
+          "key": "anvisadefinenovasregrasparausodotermomanchaemcosmticos",
+          "title": "Anvisa define novas regras para uso do termo \u201cmancha\u201d em cosm\u00e9ticos",
+          "tokens": [
+            "anvisa",
+            "cosm",
+            "define",
+            "mancha",
+            "novas",
+            "para",
+            "regras",
+            "termo",
+            "ticos",
+            "uso"
           ]
         }
       ]
