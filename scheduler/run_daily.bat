@@ -29,6 +29,10 @@ REM gravou. Se o GitHub ja publicou hoje, daily_state.json diz "feito" e o
 REM `python main.py daily` termina sem publicar nada — por isso esta tarefa
 REM pode ficar LIGADA junto com os crons sem risco de post duplicado.
 REM (fetch+checkout em vez de pull: funciona mesmo com o working tree sujo)
+REM 17/12: um rebase com conflito em 20/11 ficou pela metade e, por 4 semanas,
+REM cada execucao commitou fora do branch sem nenhum aviso. Destrava primeiro.
+if exist ".git\rebase-merge" git rebase --abort >nul 2>&1
+if exist ".git\rebase-apply" git rebase --abort >nul 2>&1
 git fetch origin main >nul 2>&1
 git checkout origin/main -- output/daily_state.json output/loop_rotation.json output/schedule_state.json output/history.json output/hook_history.json >nul 2>&1
 
@@ -55,7 +59,14 @@ REM Se ESTA maquina publicou algo agora, devolve o estado para o repositorio —
 REM senao o runner de amanha nao sabe do que saiu hoje. Melhor esforco.
 git add -f output/daily_state.json output/loop_rotation.json output/schedule_state.json output/history.json output/hook_history.json >nul 2>&1
 git commit -m "state: backstop local %date% [skip ci]" >nul 2>&1
-git pull --rebase --autostash origin main >>"%RUNLOG%" 2>&1
+REM Conflito = o runner gravou estado ao mesmo tempo. O estado do GitHub vale:
+REM desfaz o rebase, descarta o commit local e alinha com origin/main. O
+REM "FAILED" na mensagem faz o alerta da Area de Trabalho aparecer.
+git pull --rebase --autostash origin main >>"%RUNLOG%" 2>&1 || (
+    git rebase --abort >nul 2>&1
+    git reset -q --keep origin/main >>"%RUNLOG%" 2>&1
+    echo AVISO: sync do estado FAILED - conflito com o GitHub, estado local descartado >>"%RUNLOG%"
+)
 git push origin main >>"%RUNLOG%" 2>&1 || echo AVISO: push do estado FALHOU - GitHub pode publicar em dobro amanha >>"%RUNLOG%"
 
 REM Falhou de duas formas possiveis: codigo de saida != 0, ou uma plataforma
