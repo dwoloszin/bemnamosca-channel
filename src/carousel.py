@@ -790,13 +790,21 @@ def _maybe_upload_youtube(cfg: Config, video: Path, slides: list[Slide],
         return
     from .youtube_upload import upload_video
     title = slides[0].headline if slides else item.clean_title
-    description = (pkg / "post.txt").read_text(encoding="utf-8")
+    if title.isupper():                        # "2 MIL KITS DE PROTETOR DISTRIBUÍDOS"
+        title = title.capitalize()
+    # post.txt is written for Instagram; on YouTube the link must say so, or
+    # the site's analytics count YouTube visits as Instagram ones.
+    description = (pkg / "post.txt").read_text(encoding="utf-8").replace(
+        "utm_source=instagram", "utm_source=youtube")
+    # Story-specific tags first: the headline as a phrase, then the slides'
+    # headlines. Generic pool tags only join when the story mentions them.
+    story_tags = [title] + [s.headline for s in slides[1:3]]
     print("  [carousel] uploading the video to YouTube…")
     from . import ai_image
     synthetic = ai_image.used_today(cfg, slides[0].headline + " " + slides[0].headline) if slides else False
     vid = upload_video(cfg, video, title, description=description,
                        synthetic_media=synthetic,
-                       tags=list(cfg.get("youtube.default_tags", []) or []),
+                       tags=story_tags + list(cfg.get("youtube.default_tags", []) or []),
                        links=[item.link] if item.link else None,
                        is_short=True)
     print(f"  [carousel] youtube {'ok: ' + vid if vid else 'FAILED'}")

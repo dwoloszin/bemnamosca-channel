@@ -210,7 +210,11 @@ def main(argv: list[str] | None = None) -> int:
         if done("loop"):
             print("  already ran today — skipping")
         else:
-            rc |= promo.run_loop(cfg)
+            # 17/12: the same 16 promos re-uploaded every ~16 days made half
+            # the YouTube channel duplicates (75 of 150 uploads), and YouTube
+            # buried the whole channel: 373 views in Oct, 17 in Dec. The loop
+            # stays on Instagram; YouTube gets only the day's new video.
+            rc |= promo.run_loop(cfg, to_youtube=bool(cfg.get("promo.loop_youtube", False)))
             mark("loop")
         print("\n" + "=" * 60)
         print("3/3  carousel — slides + caption + single post + video")

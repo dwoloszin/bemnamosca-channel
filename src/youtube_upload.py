@@ -179,13 +179,18 @@ def next_publish_slot(cfg: Config) -> str | None:
     return None
 
 
-def _fill_tag_budget(cfg: Config, video_tags: list[str] | None, is_short: bool) -> list[str]:
-    """Fill YouTube's tag budget (500 chars TOTAL across all tags) to the brim.
+def _fill_tag_budget(cfg: Config, video_tags: list[str] | None, is_short: bool,
+                     context: str = "") -> list[str]:
+    """Tags for one video, within YouTube's 500-char budget.
 
     Priority: video-specific tags (strongest relevance signal) -> default_tags
-    -> the curated tag_pool, until the character budget is spent. Tags with
-    spaces cost 2 extra chars (YouTube quotes them internally), so we account
-    for that and stop at a safe 470.
+    -> the curated tag_pool. Tags with spaces cost 2 extra chars (YouTube
+    quotes them internally), so we account for that and stop at a safe 470.
+
+    17/12: every video went out with the same 24 tags, because the whole pool
+    was poured in until the budget ran out — "creatina" and "cmed reajuste"
+    on a cosmetics story. With a `context` (title + description), a pool tag
+    only goes in when one of its words is actually in the video.
     """
     budget = 470
     spent = 0
@@ -194,12 +199,17 @@ def _fill_tag_budget(cfg: Config, video_tags: list[str] | None, is_short: bool) 
 
     def sanitize(tag: str) -> str:
         # Keep tags conservative/portable for the YouTube API.
+        # Accented letters stay: [^a-z0-9] turned "remédio" into "remdio",
+        # a word nobody searches.
         t = (tag or "").strip().lower().replace("#", "")
         t = re.sub(r"[\r\n\t]+", " ", t)
-        t = re.sub(r"[^a-z0-9 _-]", "", t)
+        t = re.sub(r"[^\w -]", "", t)
         t = re.sub(r"\s+", " ", t).strip(" ,-_")
-        # Keep single tag length short to avoid API rejections.
-        return t[:30]
+        # Keep single tag length short to avoid API rejections — cut at a
+        # space, so "suplementos suspensos pela anvisa" doesn't end in "anv".
+        if len(t) > 30:
+            t = t[:31].rsplit(" ", 1)[0] if " " in t[:31] else t[:30]
+        return t
 
     def add(tag: str) -> None:
         nonlocal spent
@@ -222,8 +232,11 @@ def _fill_tag_budget(cfg: Config, video_tags: list[str] | None, is_short: bool) 
         add(t)
     for t in cfg.get("youtube.default_tags", []) or []:
         add(t)
+    words = set(re.findall(r"\w{4,}", _fold(context)))
     for t in cfg.get("youtube.tag_pool", []) or []:
-        add(t)
+        need = set(re.findall(r"\w{4,}", _fold(t)))
+        if not context or (need and need <= words):
+            add(t)
     return final
 
 
@@ -242,6 +255,33 @@ def channel_links_block(cfg: Config) -> str:
     from .links import cta_block, social_block
     return "\n\n".join(x for x in (cta_block(cfg, "youtube", content="short"),
                                    social_block(cfg)) if x)
+
+
+def _limit_hashtags(text: str, keep: int) -> str:
+    """Keep the first `keep` distinct hashtags, drop the rest, and remove the
+    lines that end up empty."""
+    seen: set[str] = set()
+
+    def sub(m: re.Match) -> str:
+        tag = m.group(0).lower()
+        if tag in seen:
+            return ""
+        if len(seen) < keep:
+            seen.add(tag)
+            return m.group(0)
+        return ""
+
+    out = re.sub(r"#\w+", sub, text)
+    lines = [ln.rstrip() for ln in out.split("\n")]
+    out = "\n".join(ln for ln in lines if ln.strip() or not ln)
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
+def _fold(text: str) -> str:
+    """Lowercase without accents, for comparing words."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (text or "").lower())
+    return "".join(c for c in t if not unicodedata.combining(c))
 
 
 def build_metadata(cfg: Config, title: str, description: str | None,
@@ -275,10 +315,20 @@ def build_metadata(cfg: Config, title: str, description: str | None,
     if links:
         description += "\n\nSources:\n" + "\n".join(links[:12])
 
+    # 17/12: the loop promos carried 22 hashtags. Past 15 YouTube ignores
+    # EVERY hashtag on the video, and #Cancer/#Ozempic on an app demo reads as
+    # misleading metadata. Keep the first few; the first three show above the
+    # title.
+    max_tags = int(cfg.get("youtube.max_hashtags", 5))
+    description = _limit_hashtags(description, max_tags - 1 if is_short else max_tags)
     if is_short:
         description += "\n\n#Shorts"
 
-    all_tags = _fill_tag_budget(cfg, tags, is_short)
+    # Context = title + the caller's own tags, NOT the description: every
+    # description ends in the same "remédios, suplementos..." footer, which
+    # matched half the pool on every video.
+    all_tags = _fill_tag_budget(cfg, tags, is_short,
+                                context=" ".join([title, *(tags or [])]))
 
     privacy = cfg.get("youtube.privacy", "private")
     status: dict = {"selfDeclaredMadeForKids": bool(cfg.get("youtube.made_for_kids", False))}

@@ -538,38 +538,28 @@ promo:
     - "Farmácia da esquina ou a do outro lado? Depende do preço"
   # Usado apenas se default_titles estiver vazio.
   default_title: "Bem na Mosca: compare preços de remédios e economize"
+  # 17/12: reescrito COM acentos (a busca em portugues casa "remédio", nao
+  # "remedio") e com 4 hashtags. Eram 22 — acima de 15 o YouTube ignora todas
+  # — e #Oncologia/#Cancer/#Ozempic num video de app soa enganoso.
   default_caption: |
-    Voce ja parou para calcular quanto gasta com supermercado e remedios ao
-    longo de um ano inteiro? 💸 A diferenca de preco entre duas farmacias do
-    mesmo bairro costuma ser grande — e ninguem pesquisa remedio.
+    Você já parou para calcular quanto gasta com remédios ao longo de um ano
+    inteiro? 💸 O mesmo remédio custa bem diferente em duas farmácias do mesmo
+    bairro — e quase ninguém pesquisa antes de comprar.
 
-    Neste video voce conhece o Bem na Mosca, uma plataforma colaborativa feita
-    para voce economizar de verdade nas compras do dia a dia.
+    O Bem na Mosca é um app colaborativo de comparação de preços: a própria
+    comunidade registra e atualiza os preços, e você vê onde o seu remédio,
+    suplemento ou dermocosmético está mais barato.
 
-    🎯 O que e o Bem na Mosca?
-    Um aplicativo colaborativo onde a propria comunidade registra e atualiza
-    precos em tempo real. Com ele voce monta listas inteligentes que mostram
-    automaticamente qual farmacia ou supermercado da sua regiao oferece a maior
-    economia para a sua cesta completa.
+    ✨ No vídeo:
+    📷 Scanner de código de barras — escaneie na farmácia e compare na hora
+    🔔 Alerta de menor preço — favorite e receba aviso quando o preço cair
+    🎯 Preço-alvo — diga quanto quer pagar e o app avisa quando chegar lá
+    📋 Listas compartilhadas com a família
+    🧾 Importação de NFC-e (SP) — cada nota vira desconto na assinatura
 
-    ✨ Recursos que voce vai ver no video:
-    📋 Listas compartilhadas — edite a mesma lista com a familia em tempo real
-    📷 Scanner de codigo de barras — escaneie na gondola e veja onde esta mais barato
-    🔔 Alertas de menor preco — favorite e receba aviso quando o preco cair
-    🎯 Preco-alvo — defina quanto quer pagar e nos avisamos quando chegar la
-    🧾 Importacao de NFC-e (SP) — escaneie o QR do cupom, atualize a base e
-       ganhe desconto na assinatura
+    🚀 Baixe: https://bemnamosca.com/?utm_source=youtube&utm_medium=social&utm_campaign=promo
 
-    Chega de pagar caro por falta de informacao. Assista, veja como funciona na
-    pratica e comece a economizar hoje.
-
-    🚀 BAIXE AGORA: https://bemnamosca.com/
-
-    #BemNaMosca #Economizar #EconomiaDomestica #FinancasPessoais
-    #ComparadorDePrecos #ListaDeCompras #ScannerDePrecos #CupomFiscal
-    #DicasDeEconomia #RemedioMaisBarato #GestaoDeGastos #Farmacia
-    #PrecoDeMedicamentos #MedicamentoDeAltoCusto #Startups
-    #Oncologia #TratamentoOncologico #Cancer #Diabetes #Ozempic #Mounjaro
+    #PreçoDeRemédio #Farmácia #Economia #BemNaMosca
   oneuse_dir: "videos/oneuse"
   # Todo video com narracao que entra em videos/oneuse/ e transcrito (Groq
   # Whisper), recebe a legenda karaoke do canal + marca d'agua, e ganha
@@ -578,6 +568,9 @@ promo:
   auto_caption: true
   auto_caption_tags: []            # hashtags extras sempre presentes (sem #)
   loop_dir: "videos/loop"
+  # 17/12: false = o rodizio de promos NAO sobe mais no YouTube (so Instagram).
+  # Repostar o mesmo video a cada ~16 dias fez o YouTube enterrar o canal.
+  loop_youtube: false
   # Avisos antes de subir (nao bloqueiam, so alertam no terminal). No
   # Instagram TODO video de feed vira Reel, e a API so reclama depois de
   # hospedar o arquivo — melhor descobrir aqui.
@@ -841,6 +834,7 @@ youtube:
     # Um substituto por slot perdido, para nao juntar os dois videos do dia.
     hourly_fallback: true
   made_for_kids: false
+  max_hashtags: 5                  # contando #Shorts; acima de 15 o YouTube ignora TODAS
   upload_captions: true            # attach the word-timed .srt as closed captions
   # Auto-posted first comment (engagement velocity). {topic} is substituted.
   # Pin it manually in the YouTube app for extra effect. Empty = disabled.
