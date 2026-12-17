@@ -127,7 +127,8 @@
     "ansdiscutecincopropostasdecoberturapelosplanosdesade": 1797160901.2015634,
     "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568,
     "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257,
-    "anvisadefinenovasregrasparausodotermomanchaemcosmticos": 1797419986.8242817
+    "anvisadefinenovasregrasparausodotermomanchaemcosmticos": 1797419986.8242817,
+    "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d": 1797506280.980973
   },
   "entries": [
     {
@@ -3362,6 +3363,31 @@
             "termo",
             "ticos",
             "uso"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797506280.980973,
+      "date": "2026-12-17 08:18",
+      "kind": "carousel",
+      "title": "Importa\u00e7\u00e3o de insumos suspensa por Anvisa",
+      "stories": [
+        {
+          "key": "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d",
+          "title": "Anvisa suspende importa\u00e7\u00e3o de insumos de canetas emagrecedoras por 270 dias - Di\u00e1rio do Nordeste",
+          "tokens": [
+            "270",
+            "anvisa",
+            "canetas",
+            "dias",
+            "emagrecedoras",
+            "importa",
+            "insumos",
+            "nordeste",
+            "por",
+            "rio",
+            "suspende"
           ]
         }
       ]
