@@ -128,7 +128,8 @@
     "creatinacolgenoeoutrossuplementossosuspensospelaanvisasaibam": 1797247705.3568568,
     "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257,
     "anvisadefinenovasregrasparausodotermomanchaemcosmticos": 1797419986.8242817,
-    "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d": 1797506280.980973
+    "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d": 1797506280.980973,
+    "bahiatem2maiornmerodenovosprocessoscontraplanosdesade": 1797593095.723302
   },
   "entries": [
     {
@@ -3388,6 +3389,28 @@
             "por",
             "rio",
             "suspende"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797593095.723302,
+      "date": "2026-12-18 08:24",
+      "kind": "carousel",
+      "title": "Bahia \u00e9 a 2\u00aa em processos",
+      "stories": [
+        {
+          "key": "bahiatem2maiornmerodenovosprocessoscontraplanosdesade",
+          "title": "Bahia tem 2\u00ba maior n\u00famero de novos processos contra planos de sa\u00fade",
+          "tokens": [
+            "bahia",
+            "contra",
+            "maior",
+            "mero",
+            "novos",
+            "planos",
+            "processos",
+            "tem"
           ]
         }
       ]
