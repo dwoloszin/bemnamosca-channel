@@ -775,6 +775,108 @@ def render_carousel_video(cfg: Config, slides: list[Slide], item: NewsItem,
 # --------------------------------------------------------------------------
 # orchestration
 # --------------------------------------------------------------------------
+def _title_issue(title: str, item: NewsItem, slides: list[Slide], max_chars: int) -> str:
+    """Why this YouTube title can't go out, or "" when it can."""
+    from .youtube_upload import _fold
+    if not 25 <= len(title) <= max_chars:
+        return f"it has {len(title)} characters (use 25 to {max_chars})"
+    if title.isupper() or "#" in title:
+        return "no hashtags and no all-caps"
+    source = _fold(" ".join([item.clean_title, item.clean_summary or ""]
+                            + [f"{s.headline} {s.body}" for s in slides]))
+    # A number the story doesn't have is an invented fact on a health channel.
+    invented = set(re.findall(r"\d+", title)) - set(re.findall(r"\d+", source))
+    if invented:
+        return f"the number {', '.join(sorted(invented))} is not in the story"
+    # Compare 5-letter stems, so "suplementos" matches "suplemento".
+    stems = {w[:5] for w in re.findall(r"\w{5,}", source)}
+    if not stems & {w[:5] for w in re.findall(r"\w{5,}", _fold(title))}:
+        return "it does not name the subject of the story"
+    # Seen while testing on 18/12: "como achar o preço mais barato e perder
+    # 23% do peso" (a drug-approval story) and "Anvisa suspende creatina"
+    # (it was ONE brand). Prompt rules alone did not stop either.
+    news = _fold(f"{item.clean_title} {item.clean_summary or ''}")
+    low = _fold(title)
+    for bait in (r"pag\w+ menos", r"econom\w+", r"mais barat\w+", r"desconto\w*",
+                 r"\bperder\b", r"\bperca\b", r"\bemagreca\b", r"\bcura\w*",
+                 r"\bprecos?\b", r"\b(sobe|sobem|subir|subiu|subiram)\b"):
+        if re.search(bait, low) and not re.search(bait, news):
+            return "it claims a price, saving or health result the news does not report"
+    if re.search(r"\b(marcas?|lotes?)\b", news) and re.search(r"suspen|proib|recolh", low):
+        agencies = {"anvisa", "ans", "sus"}
+        # Brand = capitalised mid-headline; the first word always is, so it
+        # proves nothing ("Creatina, colágeno e outros...").
+        names = {_fold(w) for w in re.findall(r"(?<=\s)[A-ZÀ-Ý][\w-]{2,}", item.clean_title)} - agencies
+        if not re.search(r"\b(marcas?|lotes?)\b", low) and not any(
+                re.search(rf"\b{re.escape(n)}\b", low) for n in names):
+            return ("only certain brands or batches were affected, not the whole "
+                    "product — say \"marca\" or \"lote\", or name the brand")
+    return ""
+
+
+def _youtube_title(cfg: Config, slides: list[Slide], item: NewsItem) -> str:
+    """A title written for YouTube search, not for the image.
+
+    18/12: the slide 1 headline doubled as the title, and "Bahia é a 2ª em
+    processos" never says the video is about medicine. Any failure here falls
+    back to that headline: a weaker title must not cost the day's upload.
+    """
+    fallback = slides[0].headline if slides else item.clean_title
+    if fallback.isupper():                     # "2 MIL KITS DE PROTETOR DISTRIBUÍDOS"
+        fallback = fallback.capitalize()
+    if not slides or not cfg.get("youtube.search_title", True):
+        return fallback
+    client = get_llm(cfg)
+    if client is None:
+        return fallback
+
+    max_chars = int(cfg.get("youtube.title_max_chars", 60))
+    # App slides stay out: with them in, every title became "pague menos".
+    script = "\n".join(f"- {s.headline}: {s.body}" for s in slides
+                       if s.role not in ("solucao", "aplicacao", "conclusao"))
+    prompt = f"""Write the YouTube title for this Short.
+Audience: {cfg.get('script.audience', 'a general audience')}
+
+News headline: {item.clean_title}
+Summary: {item.clean_summary or '(no summary provided)'}
+What the video says:
+{script}
+
+Rules:
+- 35 to {max_chars} characters.
+- Someone who sees ONLY the title must know what it is about: name the
+  medicine, product, disease or agency (Anvisa, SUS, plano de saúde) with the
+  everyday word people type in the search box.
+- Put that word in the first half of the title.
+- Say what changed or what it means for the reader. A real question is fine.
+- Only facts stated above. Invent nothing, promise no cure, no saving, and
+  never claim something is safe or dangerous unless the story says so.
+- If only some brands or batches were affected, say so ("marca de creatina"),
+  never the whole product.
+- Be exact about what was affected: suspending the import of an ingredient
+  is not suspending the medicine. Do not guess consequences such as prices.
+- This is a news title, not an ad: no "pague menos", "economize", "mais
+  barato" unless the news itself is about price.
+- The video must answer whatever the title asks or promises.
+- Sentence case, correct accents. No hashtags, emoji, quotes or ALL CAPS.
+{_lang_block(cfg)}
+Return ONLY JSON: {{"title": "..."}}"""
+
+    feedback = ""
+    for _ in range(3):
+        data = _ask_json(client, prompt + feedback)
+        title = str((data if isinstance(data, dict) else {}).get("title") or "")
+        title = re.sub(r"\s+", " ", title).strip(" \"'.")
+        issue = _title_issue(title, item, slides, max_chars)
+        if not issue:
+            print(f"  [carousel] youtube title: {title}")
+            return title
+        print(f"  [carousel] youtube title rejected ({issue}): {title!r}")
+        feedback = f"\n\nYOUR PREVIOUS TITLE WAS REJECTED: {title!r} — {issue}."
+    print(f"  [carousel] keeping the slide headline as the title: {fallback}")
+    return fallback
+
+
 def _maybe_upload_youtube(cfg: Config, video: Path, slides: list[Slide],
                           item: NewsItem, pkg: Path) -> None:
     """Upload the carousel video to YouTube as a Short.
@@ -789,16 +891,14 @@ def _maybe_upload_youtube(cfg: Config, video: Path, slides: list[Slide],
         print("  [carousel] youtube skipped (youtube.enabled is false)")
         return
     from .youtube_upload import upload_video
-    title = slides[0].headline if slides else item.clean_title
-    if title.isupper():                        # "2 MIL KITS DE PROTETOR DISTRIBUÍDOS"
-        title = title.capitalize()
+    title = _youtube_title(cfg, slides, item)
     # post.txt is written for Instagram; on YouTube the link must say so, or
     # the site's analytics count YouTube visits as Instagram ones.
     description = (pkg / "post.txt").read_text(encoding="utf-8").replace(
         "utm_source=instagram", "utm_source=youtube")
-    # Story-specific tags first: the headline as a phrase, then the slides'
-    # headlines. Generic pool tags only join when the story mentions them.
-    story_tags = [title] + [s.headline for s in slides[1:3]]
+    # Story-specific tags first: the slides' headlines. Generic pool tags only
+    # join when the story mentions them.
+    story_tags = [s.headline for s in slides[:3]]
     print("  [carousel] uploading the video to YouTube…")
     from . import ai_image
     synthetic = ai_image.used_today(cfg, slides[0].headline + " " + slides[0].headline) if slides else False

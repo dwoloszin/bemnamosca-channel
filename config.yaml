@@ -834,6 +834,11 @@ youtube:
     # Um substituto por slot perdido, para nao juntar os dois videos do dia.
     hourly_fallback: true
   made_for_kids: false
+  # 18/12: titulo proprio para a busca do YouTube, escrito depois do roteiro.
+  # O titulo era a frase do slide 1 ("Bahia é a 2ª em processos"), que nao diz
+  # do que o video trata. false = volta a usar a frase do slide.
+  search_title: true
+  title_max_chars: 60              # o feed de Shorts corta titulo comprido
   max_hashtags: 5                  # contando #Shorts; acima de 15 o YouTube ignora TODAS
   upload_captions: true            # attach the word-timed .srt as closed captions
   # Auto-posted first comment (engagement velocity). {topic} is substituted.
