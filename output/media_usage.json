@@ -169,8 +169,8 @@
       "last": "2026-12-18 08:23:54"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 31,
-      "last": "2026-12-15 08:24:42"
+      "uses": 32,
+      "last": "2026-12-19 08:17:07"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 31,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 39,
-      "last": "2026-12-14 08:26:25"
+      "uses": 40,
+      "last": "2026-12-19 08:15:51"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -2077,8 +2077,8 @@
       "last": "2026-11-21 08:19:28"
     },
     "assets/images/ai/ai_20261115_dietary-supplement-bottles-shelf.png": {
-      "uses": 2,
-      "last": "2026-11-25 08:17:21"
+      "uses": 3,
+      "last": "2026-12-19 08:15:51"
     },
     "assets/images/ai/ai_20261012_pharmacy-regulation-document.png": {
       "uses": 1,
@@ -2133,8 +2133,8 @@
       "last": "2026-11-23 08:16:51"
     },
     "assets/images/ai/ai_20261013_person-looking-at-smartphone-screen-conf.png": {
-      "uses": 2,
-      "last": "2026-12-03 08:24:34"
+      "uses": 3,
+      "last": "2026-12-19 08:15:51"
     },
     "assets/images/ai/ai_20260910_pharmacy-counter-medicine-box.png": {
       "uses": 1,
@@ -2585,12 +2585,12 @@
       "last": "2026-12-12 08:18:40"
     },
     "assets/images/ai/ai_20261211_pharmacy-price-tag-comparison.png": {
-      "uses": 2,
-      "last": "2026-12-16 08:17:48"
+      "uses": 3,
+      "last": "2026-12-19 08:15:51"
     },
     "assets/images/ai/ai_20261210_person-holding-pharmacy-receipt.png": {
-      "uses": 1,
-      "last": "2026-12-12 08:18:40"
+      "uses": 2,
+      "last": "2026-12-19 08:15:51"
     },
     "output/_work_carousel_feed/ai/ai_20261213_99f34b89c7.png": {
       "uses": 1,
@@ -2731,6 +2731,22 @@
     "assets/images/ai/ai_20260930_lawyer-supreme-court-gavel-medicine.png": {
       "uses": 1,
       "last": "2026-12-18 08:22:38"
+    },
+    "output/_work_carousel_feed/ai/ai_20261219_840a13c5f9.png": {
+      "uses": 1,
+      "last": "2026-12-19 08:15:51"
+    },
+    "output/_work_carousel_feed/ai/ai_20261219_8cd00ecbbd.png": {
+      "uses": 1,
+      "last": "2026-12-19 08:15:51"
+    },
+    "output/_work_carousel_feed/ai/ai_20261219_687775f9a3.png": {
+      "uses": 1,
+      "last": "2026-12-19 08:15:51"
+    },
+    "assets/images/ai/ai_20260903_pharmacy-building-alagoas.png": {
+      "uses": 1,
+      "last": "2026-12-19 08:15:51"
     }
   },
   "log": [
@@ -5640,6 +5656,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-19 08:15:51",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261219_840a13c5f9.png",
+        "output/_work_carousel_feed/ai/ai_20261219_8cd00ecbbd.png",
+        "output/_work_carousel_feed/ai/ai_20261219_687775f9a3.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261115_dietary-supplement-bottles-shelf.png",
+        "assets/images/ai/ai_20260903_pharmacy-building-alagoas.png",
+        "assets/images/ai/ai_20261210_person-holding-pharmacy-receipt.png",
+        "assets/images/ai/ai_20261211_pharmacy-price-tag-comparison.png",
+        "assets/images/ai/ai_20261013_person-looking-at-smartphone-screen-conf.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-19 08:17:07",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

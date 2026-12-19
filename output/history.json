@@ -129,7 +129,8 @@
     "novomedicamentocontrahemofiliaaaprovadopelaanvisasaibacomofu": 1797333942.9996257,
     "anvisadefinenovasregrasparausodotermomanchaemcosmticos": 1797419986.8242817,
     "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d": 1797506280.980973,
-    "bahiatem2maiornmerodenovosprocessoscontraplanosdesade": 1797593095.723302
+    "bahiatem2maiornmerodenovosprocessoscontraplanosdesade": 1797593095.723302,
+    "cmaradosdeputadosaprovanovasregrasparaaproduodesuplementos": 1797679165.951124
   },
   "entries": [
     {
@@ -3411,6 +3412,29 @@
             "planos",
             "processos",
             "tem"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797679165.951124,
+      "date": "2026-12-19 08:19",
+      "kind": "carousel",
+      "title": "Regras mais duras para suplementos",
+      "stories": [
+        {
+          "key": "cmaradosdeputadosaprovanovasregrasparaaproduodesuplementos",
+          "title": "C\u00e2mara dos Deputados aprova novas regras para a produ\u00e7\u00e3o de suplementos",
+          "tokens": [
+            "aprova",
+            "deputados",
+            "dos",
+            "mara",
+            "novas",
+            "para",
+            "produ",
+            "regras",
+            "suplementos"
           ]
         }
       ]
