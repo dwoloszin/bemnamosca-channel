@@ -29,6 +29,7 @@ class NewsItem:
     published: float = 0.0  # epoch seconds
     image_url: str | None = None
     keyword: str = ""
+    facts: str = ""        # what the articles say, filled by story_facts.gather
 
     @property
     def clean_title(self) -> str:

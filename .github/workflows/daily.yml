@@ -188,6 +188,7 @@ jobs:
                      output/keyword_cache.json 2>/dev/null || true
           git add -f assets/images/ai/*.png assets/images/ai/*.jpg 2>/dev/null || true
           git add -f output/daily_log.txt 2>/dev/null || true
+          git add -f output/format_history.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "state: $(TZ=America/Sao_Paulo date +'%Y-%m-%d %H:%M') [skip ci]"
             git pull --rebase -q origin ${{ github.ref_name }} || true

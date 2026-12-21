@@ -403,7 +403,17 @@ carousel:
   # de 18-26 palavras (90-130); a recusa agora diz ao modelo quanto faltou.
   min_narrated_words: 90           # menos que isso, refaz o roteiro
   min_slides: 4                    # slides aproveitaveis minimos
-  script_attempts: 3               # re-perguntas imediatas antes de desistir
+  script_attempts: 4               # re-perguntas imediatas antes de desistir
+  # 21/12: a noticia do RSS e so a manchete, e o modelo inventava o resto (uma
+  # dose, precos de exemplo). Agora src/story_facts.py busca o que as materias
+  # dizem e o roteiro com numero ou fato fora delas e recusado.
+  fact_check: true
+  # FORMATOS em rodizio (21/12): todo video tinha a mesma estrutura e parecia
+  # feito em serie. O codigo escolhe o menos recente que combina com a noticia
+  # (src/formats.py) e alterna tambem o tipo de abertura. "lista" e "mito" nao
+  # mostram o app; "conta" so entra em noticia de preco. O que cada video usou
+  # fica em output/format_history.json. Tire um nome da lista para desligar.
+  formats: [lista, pergunta, mito, conta, noticia]
   # GANCHO. A primeira frase da narracao decide o scroll: curta, com numero,
   # pergunta ou contradicao, e nunca comecando com "licao de moral". Abaixo
   # disso o roteiro e recusado e o modelo e perguntado de novo (mesma escada).
