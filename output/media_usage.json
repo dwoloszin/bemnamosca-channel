@@ -177,8 +177,8 @@
       "last": "2026-12-20 08:17:18"
     },
     "assets/music/bed_modern_pop.mp3": {
-      "uses": 31,
-      "last": "2026-12-17 08:16:59"
+      "uses": 32,
+      "last": "2026-12-21 08:18:41"
     },
     "output/_work_carousel_feed/ai/ai_20260822_b6a78e4b37.png": {
       "uses": 1,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 40,
-      "last": "2026-12-19 08:15:51"
+      "uses": 41,
+      "last": "2026-12-21 08:17:30"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1981,8 +1981,8 @@
       "last": "2026-11-25 08:17:21"
     },
     "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png": {
-      "uses": 4,
-      "last": "2026-12-06 08:16:08"
+      "uses": 5,
+      "last": "2026-12-21 08:17:30"
     },
     "assets/images/ai/ai_20261026_person-looking-at-smartphone.png": {
       "uses": 2,
@@ -2521,8 +2521,8 @@
       "last": "2026-12-09 08:20:22"
     },
     "assets/images/ai/ai_20261206_person-comparing-pharmacy-prices.png": {
-      "uses": 1,
-      "last": "2026-12-09 08:20:22"
+      "uses": 2,
+      "last": "2026-12-21 08:17:30"
     },
     "output/_work_carousel_feed/ai/ai_20261210_454d458396.png": {
       "uses": 1,
@@ -2771,6 +2771,30 @@
     "assets/images/ai/ai_20260821_dog-medicine-prescription-bottle.png": {
       "uses": 1,
       "last": "2026-12-20 08:15:53"
+    },
+    "output/_work_carousel_feed/ai/ai_20261221_4baa7338f2.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
+    },
+    "output/_work_carousel_feed/ai/ai_20261221_b368b35ca5.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
+    },
+    "output/_work_carousel_feed/ai/ai_20261221_b4ce207d37.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
+    },
+    "assets/images/ai/ai_20261010_person-reading-supplement-label.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
+    },
+    "assets/images/ai/ai_20261218_worried-person-holding-pill-bottle.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
+    },
+    "assets/images/ai/ai_20261018_pharmacist-holding-medicine-box.png": {
+      "uses": 1,
+      "last": "2026-12-21 08:17:30"
     }
   },
   "log": [
@@ -5724,6 +5748,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_energetic_clap.mp3"
+    },
+    {
+      "time": "2026-12-21 08:17:30",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261221_4baa7338f2.png",
+        "output/_work_carousel_feed/ai/ai_20261221_b368b35ca5.png",
+        "output/_work_carousel_feed/ai/ai_20261221_b4ce207d37.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg",
+        "assets/images/ai/ai_20261010_person-reading-supplement-label.png",
+        "assets/images/ai/ai_20261218_worried-person-holding-pill-bottle.png",
+        "assets/images/ai/ai_20261018_pharmacist-holding-medicine-box.png",
+        "assets/images/ai/ai_20261206_person-comparing-pharmacy-prices.png",
+        "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-21 08:18:41",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_modern_pop.mp3"
     }
   ]
 }

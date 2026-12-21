@@ -131,7 +131,8 @@
     "anvisasuspendeimportaodeinsumosdecanetasemagrecedoraspor270d": 1797506280.980973,
     "bahiatem2maiornmerodenovosprocessoscontraplanosdesade": 1797593095.723302,
     "cmaradosdeputadosaprovanovasregrasparaaproduodesuplementos": 1797679165.951124,
-    "pesquisadoprocongoisapontavariaodeat415nopreodemedicamentos": 1797765651.428145
+    "pesquisadoprocongoisapontavariaodeat415nopreodemedicamentos": 1797765651.428145,
+    "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502
   },
   "entries": [
     {
@@ -3458,6 +3459,29 @@
             "pre",
             "procon",
             "varia"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797852063.8375502,
+      "date": "2026-12-21 08:21",
+      "kind": "carousel",
+      "title": "Suplemento proibido vendendo na internet",
+      "stories": [
+        {
+          "key": "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob",
+          "title": "O sinal na embalagem que entrega suplementos proibidos pela Anvisa no Brasil",
+          "tokens": [
+            "anvisa",
+            "brasil",
+            "embalagem",
+            "entrega",
+            "pela",
+            "proibidos",
+            "que",
+            "sinal",
+            "suplementos"
           ]
         }
       ]
