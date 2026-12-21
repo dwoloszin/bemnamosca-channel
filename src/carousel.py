@@ -87,7 +87,32 @@ def _remember_hook(cfg: Config, narration: str, n: int = 30) -> None:
                                        encoding="utf-8")
 
 
-def _weak_hook(cfg: Config, narration: str, strict: bool = True) -> str:
+_TEASER = re.compile(r"\b(no|ao|até o) (fim|final)\b(?! d[aeo]s?\b)|\bfica(r)? até\b", re.I)
+
+
+def _drop_teaser(narration: str) -> str:
+    """Cut "no fim eu mostro..." from the opening.
+
+    21/12: YouTube's retention curves lose half or more of the viewers between
+    second 5 and 10, where nearly every script said this line instead of the
+    news. Models keep writing it even when told not to, so it is removed here
+    rather than costing a retry.
+    """
+    parts = re.split(r"(?<=[.!?…])\s+", (narration or "").strip())
+    kept = [x for x in parts if not _TEASER.search(x)]
+    return " ".join(kept) if kept else narration
+
+
+def _names_subject(sentence: str, item: NewsItem) -> bool:
+    """Does the sentence share a content word (5-letter stem) with the news?"""
+    from .youtube_upload import _fold
+    stems = lambda t: {w[:5] for w in re.findall(r"\w{5,}", _fold(t))} | (
+        set(re.findall(r"\w+", _fold(t))) & {"sus", "ans"})
+    return bool(stems(sentence) & stems(item.clean_title))
+
+
+def _weak_hook(cfg: Config, narration: str, strict: bool = True,
+               item: NewsItem | None = None) -> str:
     """Why this opening would be scrolled past — empty string when it is fine.
 
     Checked in code, not just asked for in the prompt: on 21/08 the model was
@@ -101,6 +126,8 @@ def _weak_hook(cfg: Config, narration: str, strict: bool = True) -> str:
         return "empty"
     first = _first_sentence(text)
     max_words = int(cfg.get("carousel.hook_max_words", 12))
+    if not strict:
+        max_words += 6                 # last attempt: a longish hook beats no video
     if len(first.split()) > max_words:
         return f"first sentence has {len(first.split())} words (max {max_words})"
     low = first.lower()
@@ -126,7 +153,12 @@ def _weak_hook(cfg: Config, narration: str, strict: bool = True) -> str:
     # strict=False (last attempt): a clean, short, non-repeated opening is
     # accepted even without a number/question/contrast. Two whole days were
     # lost to three rejections in a row — a decent hook beats no video.
-    if strict and not (has_number or has_question or has_contrast or has_money or punchy):
+    # 21/12: naming the news is what counts; shape alone is not enough
+    # ("Você pagou caro?" fits any story and lost the viewers).
+    if strict and item is not None:
+        if not _names_subject(first, item):
+            return f"the first sentence does not name what the news is about: {first!r}"
+    elif strict and not (has_number or has_question or has_contrast or has_money or punchy):
         return f"first sentence has no number, question or contradiction: {first!r}"
     # Same opening as a recent day: the model likes to recycle whatever
     # worked (or whatever the prompt's examples say). Rejected here so the
@@ -150,18 +182,23 @@ def write_carousel(cfg: Config, item: NewsItem) -> list[Slide] | None:
 
     hook_rules = """
 HOOK RULES (slide 1 narration) — the viewer decides in 2 seconds:
- * The FIRST sentence is the hook: max 10 words, and it must be one of
-   - a NUMBER from the story ("R$ 1.300 num remédio que custa R$ 900.")
-   - a CONTRADICTION or surprise ("O mesmo remédio. Três preços diferentes.")
-   - a direct QUESTION to the viewer ("Você pagou caro no último remédio?")
+ * The FIRST sentence IS the news: max 12 words, and it NAMES the subject
+   (the medicine, product, disease or agency) and what happened to it. Give
+   it one of these shapes:
+   - a NUMBER from the story ("Remédio de pressão sobe quatro por cento.")
+   - a surprise ("Creatina agora tem indicação para idosos.")
+   - a QUESTION only this story answers ("Moringa em cápsula foi proibida?")
  * Start mid-action. NEVER open with a greeting, a theme statement or a
    moral ("Tratar quem a gente ama...", "Hoje vamos falar", "Cuidar da
    saúde é importante", "Você sabia que"). Those are scrolled past.
- * Second sentence: the stake for THIS viewer — what it costs them, in
-   concrete terms.
- * Last sentence of the hook: an OPEN LOOP — promise something specific the
-   video reveals at the end ("No fim eu mostro como saber em 10 segundos se
-   você está pagando caro."). Slide 5 MUST pay this promise off explicitly.
+ * Second sentence: the most CONCRETE detail of the story — which brand, which
+   use, since when, how much. A new fact, not a comment on the first.
+ * Third sentence, if there is room: who this affects.
+ * Do NOT delay the news. Never announce what the video will show later ("no
+   fim eu mostro", "fica até o final"), and do not fill the opening with a
+   generic warning about overpaying ("você pode estar pagando caro") unless
+   the story itself is about price. Viewers leave between second 5 and 10,
+   exactly where those lines used to be.
  * Slide 3 starts with a mid-video re-hook: ONE short line that re-raises
    the tension. Pick a different shape each time — a warning ("Só que tem
    uma pegadinha."), a counter-intuitive fact ("A farmácia mais barata não
@@ -189,10 +226,9 @@ not mention any app or product; the brand appears only in slides 4-5:
                  tier shows the SIZE of the saving, the subscription shows WHERE —
                  calling it free would promise more than the free tier delivers.
                  If pricing comes up, state that split; otherwise omit it.
- 5 "conclusao" — how to use that feature (what the person taps, in order), PAY OFF
-                 the open loop from slide 1 by simply DELIVERING it ("Como prometi:
-                 ..." is fine; never "pagar a promessa" or any talk about the
-                 promise itself), then a calm invitation to try it.
+ 5 "conclusao" — how to use that feature (what the person taps, in order), then a
+                 calm invitation to try it. Never refer to an earlier promise
+                 ("como prometi").
 
 TONE: the impact comes from the FACT, never from volume. No fear-mongering,
 no "urgente", no "você precisa", no exaggeration, no promise of a cure or of
@@ -205,7 +241,7 @@ distress, so NO slide may mention any app, product or call to action:
  2 "noticia"   — what actually happened, told straight and factually.
  3 "impacto"   — the wider context: who else this affects.
  4 "solucao"   — what is being done about it, or what the rules say.
- 5 "conclusao" — pay off the open loop, closing on the story itself, with respect.""" + hook_rules)
+ 5 "conclusao" — close on the story itself, with respect.""" + hook_rules)
 
     prompt = f"""Write a 5-slide CAROUSEL post about {cfg.get('theme.topic')}
 for this audience: {cfg.get('script.audience', 'a general audience')}
@@ -295,8 +331,12 @@ Return ONLY JSON: {{"slides": [{{"role": "hook", "headline": "...",
                 keyword=str(s.get("keyword", "")).strip() or cfg.get("theme.topic", ""),
             ))
 
+        if slides:
+            slides[0].narration = _drop_teaser(slides[0].narration)
+            last = re.sub(r"^como prometi(do)?\s*[,:]?\s*", "", slides[-1].narration, flags=re.I)
+            slides[-1].narration = last[:1].upper() + last[1:]
         words = sum(len(sl.narration.split()) for sl in slides)
-        hook_issue = _weak_hook(cfg, slides[0].narration, strict=attempt < attempts) if slides else ""
+        hook_issue = _weak_hook(cfg, slides[0].narration, strict=attempt < attempts, item=item) if slides else ""
         if len(slides) < min_slides:
             reason = f"only {len(slides)} usable slides (minimum {min_slides})"
         elif hook_issue:
@@ -321,6 +361,11 @@ Return ONLY JSON: {{"slides": [{{"role": "hook", "headline": "...",
             print(f"  [carousel] rejected ({reason}) — asking the model again "
                   f"[{attempt}/{attempts}]")
             feedback = (f"\n\nYOUR PREVIOUS ANSWER WAS REJECTED: {reason}.")
+            if hook_issue:
+                feedback += (" Rewrite the start of slide 1's narration: ONE sentence of "
+                             "at most 10 words that names the subject and what happened, "
+                             "then a full stop. Move every other detail to the second "
+                             "sentence. Keep the rest of the script.")
             if len(slides) < min_slides or words < min_words:
                 feedback += (f" You returned {len(slides)} slides and {words} narrated "
                              f"words. Return ALL 5 slides, each with a \"narration\" of "

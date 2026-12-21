@@ -407,7 +407,10 @@ carousel:
   # GANCHO. A primeira frase da narracao decide o scroll: curta, com numero,
   # pergunta ou contradicao, e nunca comecando com "licao de moral". Abaixo
   # disso o roteiro e recusado e o modelo e perguntado de novo (mesma escada).
-  hook_max_words: 12
+  # 21/12: a primeira frase ja e a NOTICIA e cita o produto. O "no fim eu
+  # mostro..." saiu: as curvas do YouTube Analytics mostram a maior perda de
+  # publico entre 5 e 10s, bem onde essa frase ficava.
+  hook_max_words: 14               # +6 na ultima tentativa, para nao perder o dia
   hook_banned_openers:
     - "tratar quem"
     - "cuidar de quem"
