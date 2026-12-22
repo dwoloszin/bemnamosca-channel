@@ -132,7 +132,8 @@
     "bahiatem2maiornmerodenovosprocessoscontraplanosdesade": 1797593095.723302,
     "cmaradosdeputadosaprovanovasregrasparaaproduodesuplementos": 1797679165.951124,
     "pesquisadoprocongoisapontavariaodeat415nopreodemedicamentos": 1797765651.428145,
-    "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502
+    "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502,
+    "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363
   },
   "entries": [
     {
@@ -3482,6 +3483,25 @@
             "que",
             "sinal",
             "suplementos"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1797938391.7736363,
+      "date": "2026-12-22 08:19",
+      "kind": "carousel",
+      "title": "Anvisa suspende importa\u00e7\u00e3o de insumos GLP-1",
+      "stories": [
+        {
+          "key": "glp1eoslimiteslegaisdopoderdaanvisa",
+          "title": "GLP-1 e os limites legais do poder da Anvisa",
+          "tokens": [
+            "anvisa",
+            "glp",
+            "legais",
+            "limites",
+            "poder"
           ]
         }
       ]
