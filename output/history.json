@@ -133,7 +133,8 @@
     "cmaradosdeputadosaprovanovasregrasparaaproduodesuplementos": 1797679165.951124,
     "pesquisadoprocongoisapontavariaodeat415nopreodemedicamentos": 1797765651.428145,
     "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502,
-    "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363
+    "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363,
+    "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298
   },
   "entries": [
     {
@@ -3502,6 +3503,28 @@
             "legais",
             "limites",
             "poder"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798025003.93298,
+      "date": "2026-12-23 08:23",
+      "kind": "carousel",
+      "title": "Seu plano de sa\u00fade subiu 45%?",
+      "stories": [
+        {
+          "key": "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi",
+          "title": "Ag\u00eancia de Comunica\u00e7\u00e3o - Plano de sa\u00fade depois dos 60: quando um reajuste \u00e9 abusivo",
+          "tokens": [
+            "abusivo",
+            "comunica",
+            "depois",
+            "dos",
+            "ncia",
+            "plano",
+            "quando",
+            "reajuste"
           ]
         }
       ]
