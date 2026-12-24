@@ -134,7 +134,8 @@
     "pesquisadoprocongoisapontavariaodeat415nopreodemedicamentos": 1797765651.428145,
     "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502,
     "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363,
-    "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298
+    "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298,
+    "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543
   },
   "entries": [
     {
@@ -3525,6 +3526,35 @@
             "plano",
             "quando",
             "reajuste"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798111101.1334543,
+      "date": "2026-12-24 08:18",
+      "kind": "carousel",
+      "title": "Novo rem\u00e9dio no SUS para c\u00e2ncer",
+      "stories": [
+        {
+          "key": "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer",
+          "title": "\u2018Me sinto privilegiada\u2019, diz paciente que usa rem\u00e9dio contra volta do c\u00e2ncer de mama incorporado pelo SUS",
+          "tokens": [
+            "contra",
+            "dio",
+            "diz",
+            "incorporado",
+            "mama",
+            "ncer",
+            "paciente",
+            "pelo",
+            "privilegiada",
+            "que",
+            "rem",
+            "sinto",
+            "sus",
+            "usa",
+            "volta"
           ]
         }
       ]
