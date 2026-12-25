@@ -135,7 +135,8 @@
     "osinalnaembalagemqueentregasuplementosproibidospelaanvisanob": 1797852063.8375502,
     "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363,
     "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298,
-    "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543
+    "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543,
+    "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334
   },
   "entries": [
     {
@@ -3555,6 +3556,28 @@
             "sus",
             "usa",
             "volta"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798197526.018334,
+      "date": "2026-12-25 08:18",
+      "kind": "carousel",
+      "title": "Anvisa recolhe flor de sal e rem\u00e9dios",
+      "stories": [
+        {
+          "key": "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto",
+          "title": "Anvisa determina recolhimento de flor de sal e suspende outros produtos",
+          "tokens": [
+            "anvisa",
+            "determina",
+            "flor",
+            "outros",
+            "produtos",
+            "recolhimento",
+            "sal",
+            "suspende"
           ]
         }
       ]
