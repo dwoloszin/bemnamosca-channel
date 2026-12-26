@@ -136,7 +136,8 @@
     "glp1eoslimiteslegaisdopoderdaanvisa": 1797938391.7736363,
     "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298,
     "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543,
-    "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334
+    "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334,
+    "arbitragemnoscontratosdeplanodesade": 1798283875.751812
   },
   "entries": [
     {
@@ -3578,6 +3579,24 @@
             "recolhimento",
             "sal",
             "suspende"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798283875.751812,
+      "date": "2026-12-26 08:17",
+      "kind": "carousel",
+      "title": "Cl\u00e1usula de arbitragem nos planos?",
+      "stories": [
+        {
+          "key": "arbitragemnoscontratosdeplanodesade",
+          "title": "Arbitragem nos contratos de plano de sa\u00fade",
+          "tokens": [
+            "arbitragem",
+            "contratos",
+            "nos",
+            "plano"
           ]
         }
       ]

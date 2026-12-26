@@ -165,8 +165,8 @@
       "last": "2026-08-20 10:03:11"
     },
     "assets/music/bed_calm_piano.mp3": {
-      "uses": 33,
-      "last": "2026-12-22 08:18:08"
+      "uses": 34,
+      "last": "2026-12-26 08:16:13"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
       "uses": 33,
@@ -2005,8 +2005,8 @@
       "last": "2026-11-18 08:18:20"
     },
     "assets/images/ai/ai_20261106_court-gavel-legal-document.png": {
-      "uses": 1,
-      "last": "2026-11-18 08:18:20"
+      "uses": 2,
+      "last": "2026-12-26 08:15:00"
     },
     "assets/images/ai/ai_20261102_patient-reading-prescription.png": {
       "uses": 1,
@@ -2907,6 +2907,42 @@
     "assets/images/ai/ai_20261219_person-holding-receipt-inside-pharmacy.png": {
       "uses": 1,
       "last": "2026-12-25 08:16:07"
+    },
+    "output/_work_carousel_feed/ai/ai_20261226_ba978e9f9c.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "output/_work_carousel_feed/ai/ai_20261226_f15e58c7fb.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "output/_work_carousel_feed/ai/ai_20261226_dd5e384076.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20260901_official-document-health-paperwork.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20260926_courtroom-legal-gavel-document.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20261129_confused-consumer-checking-price.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20260902_frustrated-patient-reading-document.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20261224_doctor-explaining-to-patient.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
+    },
+    "assets/images/ai/ai_20261118_medical-paper-document.png": {
+      "uses": 1,
+      "last": "2026-12-26 08:15:00"
     }
   },
   "log": [
@@ -5970,6 +6006,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_modern_pop.mp3"
+    },
+    {
+      "time": "2026-12-26 08:15:00",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261226_ba978e9f9c.png",
+        "output/_work_carousel_feed/ai/ai_20261226_f15e58c7fb.png",
+        "output/_work_carousel_feed/ai/ai_20261226_dd5e384076.png",
+        "assets/images/ai/ai_20260901_official-document-health-paperwork.png",
+        "assets/images/ai/ai_20260926_courtroom-legal-gavel-document.png",
+        "assets/images/ai/ai_20261129_confused-consumer-checking-price.png",
+        "assets/images/ai/ai_20260902_frustrated-patient-reading-document.png",
+        "assets/images/ai/ai_20261224_doctor-explaining-to-patient.png",
+        "assets/images/ai/ai_20261118_medical-paper-document.png",
+        "assets/images/ai/ai_20261106_court-gavel-legal-document.png"
+      ]
+    },
+    {
+      "time": "2026-12-26 08:16:13",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_calm_piano.mp3"
     }
   ]
 }
