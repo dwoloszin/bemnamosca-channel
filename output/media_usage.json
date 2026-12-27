@@ -21,8 +21,8 @@
       "last": "2026-08-16 11:19:23"
     },
     "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg": {
-      "uses": 74,
-      "last": "2026-12-20 08:15:53"
+      "uses": 75,
+      "last": "2026-12-27 08:19:33"
     },
     "img-channel/vertical/Screenshot_20260814_203512_Chrome.jpg": {
       "uses": 1,
@@ -133,8 +133,8 @@
       "last": "2026-08-18 10:04:54"
     },
     "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg": {
-      "uses": 75,
-      "last": "2026-12-20 08:15:53"
+      "uses": 76,
+      "last": "2026-12-27 08:19:33"
     },
     "output/_work_carousel_feed/pexels/cf83bda8486aa8eb.jpg": {
       "uses": 15,
@@ -169,8 +169,8 @@
       "last": "2026-12-26 08:16:13"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 33,
-      "last": "2026-12-23 08:21:56"
+      "uses": 34,
+      "last": "2026-12-27 08:20:47"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 33,
@@ -1981,8 +1981,8 @@
       "last": "2026-11-25 08:17:21"
     },
     "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png": {
-      "uses": 5,
-      "last": "2026-12-21 08:17:30"
+      "uses": 6,
+      "last": "2026-12-27 08:19:33"
     },
     "assets/images/ai/ai_20261026_person-looking-at-smartphone.png": {
       "uses": 2,
@@ -2393,8 +2393,8 @@
       "last": "2026-12-04 08:17:51"
     },
     "assets/images/ai/ai_20260824_public-health-clinic-doctor-patient.png": {
-      "uses": 2,
-      "last": "2026-12-24 08:15:45"
+      "uses": 3,
+      "last": "2026-12-27 08:19:33"
     },
     "assets/images/ai/ai_20261129_regulatory-warning-label-medicine.png": {
       "uses": 1,
@@ -2821,8 +2821,8 @@
       "last": "2026-12-22 08:16:58"
     },
     "assets/images/ai/ai_20261007_hospital-corridor-doctor-patient.png": {
-      "uses": 2,
-      "last": "2026-12-24 08:15:45"
+      "uses": 3,
+      "last": "2026-12-27 08:19:33"
     },
     "assets/images/ai/ai_20260829_pharmacy-medicine-box-shelf.png": {
       "uses": 1,
@@ -2943,14 +2943,29 @@
     "assets/images/ai/ai_20261118_medical-paper-document.png": {
       "uses": 1,
       "last": "2026-12-26 08:15:00"
+    },
+    "output/_work_carousel_feed/ai/ai_20261227_f8214ce86c.png": {
+      "uses": 1,
+      "last": "2026-12-27 08:19:33"
+    },
+    "output/_work_carousel_feed/ai/ai_20261227_7290ec8030.png": {
+      "uses": 1,
+      "last": "2026-12-27 08:19:33"
+    },
+    "output/_work_carousel_feed/ai/ai_20261227_4f5d63f3ff.png": {
+      "uses": 1,
+      "last": "2026-12-27 08:19:33"
+    },
+    "assets/images/ai/ai_20261114_anesthetic-medicine-vial.png": {
+      "uses": 1,
+      "last": "2026-12-27 08:19:33"
+    },
+    "assets/images/ai/ai_20261223_senior-person-reading-medical-bill.png": {
+      "uses": 1,
+      "last": "2026-12-27 08:19:33"
     }
   },
   "log": [
-    {
-      "time": "2026-08-14 19:25:27",
-      "output": "video.mp4",
-      "media": []
-    },
     {
       "time": "2026-08-14 19:53:33",
       "output": "video.mp4",
@@ -6028,6 +6043,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-27 08:19:33",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261227_f8214ce86c.png",
+        "output/_work_carousel_feed/ai/ai_20261227_7290ec8030.png",
+        "output/_work_carousel_feed/ai/ai_20261227_4f5d63f3ff.png",
+        "assets/images/ai/ai_20261007_hospital-corridor-doctor-patient.png",
+        "img-channel/vertical/Screenshot_20260814_203938_Chrome.jpg",
+        "assets/images/ai/ai_20260824_public-health-clinic-doctor-patient.png",
+        "assets/images/ai/ai_20261114_anesthetic-medicine-vial.png",
+        "assets/images/ai/ai_20261223_senior-person-reading-medical-bill.png",
+        "assets/images/ai/ai_20261103_senior-person-looking-at-pharmacy-receip.png",
+        "img-channel/vertical/Screenshot_20260814_205936_Chrome.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-27 08:20:47",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

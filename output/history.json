@@ -137,7 +137,8 @@
     "agnciadecomunicaoplanodesadedepoisdos60quandoumreajusteabusi": 1798025003.93298,
     "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543,
     "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334,
-    "arbitragemnoscontratosdeplanodesade": 1798283875.751812
+    "arbitragemnoscontratosdeplanodesade": 1798283875.751812,
+    "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062
   },
   "entries": [
     {
@@ -3597,6 +3598,29 @@
             "contratos",
             "nos",
             "plano"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798370531.4322062,
+      "date": "2026-12-27 08:22",
+      "kind": "carousel",
+      "title": "Pembrolizumabe pode entrar no SUS",
+      "stories": [
+        {
+          "key": "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027",
+          "title": "Rem\u00e9dio pembrolizumabe pode chegar ao SUS no primeiro semestre de 2027",
+          "tokens": [
+            "2027",
+            "chegar",
+            "dio",
+            "pembrolizumabe",
+            "pode",
+            "primeiro",
+            "rem",
+            "semestre",
+            "sus"
           ]
         }
       ]
