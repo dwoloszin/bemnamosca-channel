@@ -46,9 +46,32 @@ def _strip(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _fold(text: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", (text or "").lower())
+                   if not unicodedata.combining(c))
+
+
+def _blocked(title: str, block: list[str]) -> str:
+    """The block word the headline contains, "" if none.
+
+    Whole words, accents ignored: a substring test would block "ansiedade"
+    for "ans". A trailing * makes the word a prefix ("proib*").
+    """
+    t = _fold(title)
+    for b in block:
+        word = _fold(str(b)).strip()
+        if not word:
+            continue
+        pat = r"(?<!\w)" + re.escape(word.rstrip("*")) + ("" if word.endswith("*") else r"(?!\w)")
+        if re.search(pat, t):
+            return str(b)
+    return ""
+
+
 def _matches(item_title: str, must_match: list[str], block: list[str]) -> bool:
     t = item_title.lower()
-    if block and any(b.lower() in t for b in block):
+    if block and _blocked(item_title, block):
         return False
     if must_match and not any(m.lower() in t for m in must_match):
         return False

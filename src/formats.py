@@ -27,9 +27,17 @@ _APP = """"solucao"   — present Bem na Mosca in one breath: what it is (a pric
                  Plain and confident. No hype words, no urgency, no superlatives.
                  NEVER call the app "gratuito", "grátis" or "de graça": the free
                  tier shows the SIZE of the saving, the subscription shows WHERE.
-                 If pricing comes up, state that split; otherwise omit it."""
+                 If pricing comes up, state that split; otherwise omit it.
+                 If the treatment in the story is not on sale yet, never suggest
+                 looking up its price: tie the app to what the viewer already
+                 buys in that area (a supplement, a medicine they use)."""
 _HOW = """"conclusao" — how to use that feature (what the person taps, in order), then a
                  calm invitation to try it. Never refer to an earlier promise."""
+_CLOSE = """End with ONE natural question the viewer can answer from their own
+                 life about this subject (for example whether they already use
+                 it or what they want to know about it). Never ask them to send,
+                 share, tag, like, subscribe or "comentar agora". The question
+                 must not suggest a benefit or a claim the video did not support."""
 _CHECK = """Safe, general advice is allowed here: read the label, look the
                  product up on Anvisa's site, ask the pharmacist or doctor."""
 
@@ -41,6 +49,7 @@ class Format:
     openings: tuple[str, ...]
     price_only: bool = False
     skip_price: bool = False
+    study_only: bool = False
 
     @property
     def roles(self) -> list[str]:
@@ -64,11 +73,17 @@ class Format:
 
 
 FORMATS: tuple[Format, ...] = (
+    Format("estudo", (
+        ("pesquisa", '"pesquisa"  — who studied what, and how: the people or material involved and\n                 the stage (lab, animals, a group of patients, phase 1/2/3).'),
+        ("achado", '"achado"    — what they found, with the numbers from the material.'),
+        ("limite", '"limite"    — what the study does NOT show yet and what comes next: more\n                 tests, approval, how long. Honest, not discouraging.'),
+        ("fecho", f'"fecho"     — what this means for the viewer TODAY, in one or two sentences.\n                 {_CLOSE}'),
+    ), ("numero", "mudanca", "pergunta", "publico"), study_only=True),
     Format("lista", (
         ("ponto1", '"ponto1"    — first thing to know: the central fact. Start with "Primeiro".'),
         ("ponto2", '"ponto2"    — second thing: another fact from the story. Start with "Segundo".'),
         ("ponto3", f'"ponto3"    — third thing: what to do about it. Start with "Terceiro".\n                 {_CHECK}'),
-        ("fecho", '"fecho"     — close on the one thing worth remembering, then ask the viewer\n                 ONE specific question about the subject to answer in the comments.'),
+        ("fecho", f'"fecho"     — close on the one thing worth remembering.\n                 {_CLOSE}'),
     ), ("numero", "publico", "mudanca"), skip_price=True),
     Format("pergunta", (
         ("resposta", '"resposta"  — answer the hook\'s question in the very first sentence, plainly.'),
@@ -80,7 +95,7 @@ FORMATS: tuple[Format, ...] = (
         ("aparencia", '"aparencia" — the hasty reading of this headline: what someone could wrongly\n                 conclude from it, such as taking one brand for the whole product. The\n                 headline itself is TRUE: never deny or soften it. Present it as a possible misreading, never as\n                 something people are proven to believe.'),
         ("fato", '"fato"      — what the story actually says, exactly: what is and is not affected.'),
         ("pratica", f'"pratica"   — what that changes for the viewer.\n                 {_CHECK}'),
-        ("fecho", '"fecho"     — the correct version in one sentence, easy to repeat to a relative,\n                 then ask the viewer to send it to someone it concerns.'),
+        ("fecho", f'"fecho"     — the correct version in one sentence, easy to remember.\n                 {_CLOSE}'),
     ), ("contraste", "pergunta"), skip_price=True),
     Format("conta", (
         ("diferenca", '"diferenca" — the price difference or change itself, told with the story\'s own\n                 numbers. Invent no example price.'),
@@ -100,6 +115,7 @@ LABELS = {                                  # badge on the image, chip on the vi
     "resposta": "A RESPOSTA", "detalhe": "POR QUÊ", "pratica": "NA PRÁTICA",
     "aparencia": "O QUE PARECE", "fato": "O QUE É DE FATO", "fecho": "PRA GUARDAR",
     "ponto1": "1 DE 3", "ponto2": "2 DE 3", "ponto3": "3 DE 3",
+    "pesquisa": "A PESQUISA", "achado": "O QUE ACHARAM", "limite": "O QUE FALTA",
     "diferenca": "A DIFERENÇA", "motivo": "POR QUE VARIA",
 }
 
@@ -115,6 +131,7 @@ _NUMBER = re.compile(
     r"\d|por cento|\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|"
     r"vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|\w+centos|"
     r"mil|milhão|milhões|bilhão|bilhões|metade|dobro|triplo)\b", re.I)
+_STUDY = re.compile(r"\b(estud|pesquis|ensaio|cientist|descobr|fase [123i])", re.I)
 _PRICE = re.compile(r"\bpre[çc]o|reajust|mais car|mais barat|desconto|encarec|barate|custam?\b", re.I)
 
 
@@ -155,7 +172,8 @@ def choose(cfg: Config, item: NewsItem) -> tuple[Format, str]:
     price = bool(_PRICE.search(story))
     enabled = cfg.get("carousel.formats", None) or [f.name for f in FORMATS]
     fits = {f.name: f for f in FORMATS if f.name in enabled
-            and not (f.price_only and not price) and not (f.skip_price and price)}
+            and not (f.price_only and not price) and not (f.skip_price and price)
+            and not (f.study_only and not _STUDY.search(story))}
     if not fits:
         fits = {"noticia": FORMATS[-1]}
     past = _history(cfg)

@@ -93,6 +93,15 @@ def _remember_hook(cfg: Config, narration: str, n: int = 30) -> None:
 _TEASER = re.compile(r"\b(no|ao|até o) (fim|final)\b(?! d[aeo]s?\b)|\bfica(r)? até\b", re.I)
 
 
+# 28/12: "Mande esse alerta para alguém", "Envie essa informação para quem
+# você ama" — the user wants engagement without pushing the viewer around.
+_FORCED = re.compile(
+    r"\b(envi[ae]|mand[ae]|compartilh[ae]|repasse|marque|marca (um|uma|alguém))\b[^.!?]{0,40}"
+    r"\b(vídeo|video|alerta|informação|notícia|alguém|amig|família|quem)|"
+    r"\b(se inscrev\w*|inscreva-se|segue o canal|siga o canal|deixa o like|deixe (seu|o) like|"
+    r"curt[ae] (esse|o) vídeo|comenta aí|comente agora|ativ[ae] o sininho|não deixe de)\b", re.I)
+
+
 def _drop_teaser(narration: str) -> str:
     """Cut "no fim eu mostro..." from the opening.
 
@@ -269,6 +278,9 @@ Rules: the headline, summary and material above are ALL you know. No numbers,
 dates, reasons, brands, study results, doses or example prices that are not
 there. When the material is short, do not fill the gap with a guess: explain
 in plain words what the known fact means, or how the viewer can check it.
+For a STUDY, say what stage it is in whenever the material says so (cells,
+animals, a small group of people, phase 1/2/3) and never present a finding as
+proven, approved or on sale when it is not. "Pode ajudar" is not "cura".
 A bill approved by the Câmara or the Senado is NOT a law yet: say who approved
 it, never "a lei mudou". No medical advice, no dose, never promise a cure, name no real pharmacy.
 {_lang_block(cfg)}
@@ -344,10 +356,13 @@ Return ONLY JSON: {{"slides": [{{"role": "hook", "headline": "...",
         made_up = sorted({n for sl in slides for n in invented_numbers(
             f"{sl.headline}. {sl.body}. {sl.narration}",
             source + (product_block(cfg) if sl.role in APP_ROLES else ""))})
+        forced = next((m.group(0) for sl in slides for m in [_FORCED.search(sl.narration)] if m), "")
         if len(slides) < min_slides:
             reason = f"only {len(slides)} usable slides (minimum {min_slides})"
         elif hook_issue:
             reason = f"weak hook ({hook_issue})"
+        elif forced:
+            reason = f"forced call to action ({forced}) — the close must be a natural question or a useful fact"
         elif leaked:
             reason = f"slide(s) {', '.join(leaked)} mention the app and must not"
         elif made_up:
@@ -930,6 +945,10 @@ Rules:
   never the whole product.
 - Be exact about what was affected: suspending the import of an ingredient
   is not suspending the medicine. Do not guess consequences such as prices.
+- Informative, never sensational: no alarm words ("cuidado", "perigo",
+  "alerta", "urgente", "chocante"), no fear question, no "ninguém te conta".
+  For a study, never imply the treatment is proven, approved or for sale
+  unless the story says so.
 - This is a news title, not an ad: no "pague menos", "economize", "mais
   barato" unless the news itself is about price.
 - The video must answer whatever the title asks or promises.
@@ -1064,6 +1083,9 @@ def make_carousel(cfg: Config, topic: str | None = None,
         from .search_news import search_news
         wider = search_news(cfg, cfg.get("theme.fallback_queries", []) or [],
                             per_query=8)
+        from .news import _matches
+        wider = [w for w in wider if _matches(
+            w.title, cfg.get("theme.must_match_any", []) or [], cfg.get("theme.block_words", []) or [])]
         fresh = hist.filter_fresh(wider)
         if not fresh:
             print("  [carousel] nothing fresh even after widening — "

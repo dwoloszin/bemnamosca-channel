@@ -47,50 +47,51 @@ theme:
   # 12/09: nicho ampliado alem de remedios — dermocosmeticos (creme facial,
   # protetor solar) e suplementos de academia (whey, creatina, vitaminas)
   # tambem sao vendidos em farmacia e o app ja indexa esses produtos.
-  topic: "medicamentos, suplementos e produtos de farmácia"
+  # 28/12: foco em CIENCIA — estudos de medicamentos, novas terapias,
+  # suplementos e pesquisas em andamento. Saem planos de saude, Anvisa,
+  # governo, justica e regulacao: o usuario os considera nocivos ao
+  # algoritmo (no TikTok os dois videos de plano de saude tiveram 1 e 9
+  # views, contra 126-176 dos outros). Ver block_words abaixo.
+  topic: "estudos e novidades sobre medicamentos, terapias e suplementos"
   # Search terms used to find news + stock media.
   keywords:
-    - "medicamento de alto custo"
-    - "preco de medicamentos"
-    - "farmacia popular"
-    - "remedio caro"
-    - "economizar em medicamentos"
-    - "whey protein creatina"
-    - "suplemento alimentar"
-    - "dermocosmetico protetor solar"
+    - "estudo clinico medicamento"
+    - "nova terapia"
+    - "pesquisa cientifica saude"
+    - "creatina estudo"
+    - "suplemento estudo"
+    - "vitamina estudo"
+    - "protetor solar estudo"
   # Google News searches (via SERPER_API_KEYS -> SERPAPI_API_KEYS pools).
-  # Angulos que fazem o publico parar de rolar: preco, direito, economia.
   # Os resultados sao noticias REAIS indexadas — nunca inventadas.
   search_queries:
-    - "preco de medicamentos aumento CMED"
-    - "medicamento de alto custo SUS"
-    - "remedio mais barato farmacia comparacao de precos"
-    - "ANVISA novo medicamento aprovado"
-    - "medicamento generico economia preco"
-    - "farmacia popular programa medicamentos"
-    - "reajuste preco remedios Brasil"
-    - "tratamento de alto custo plano de saude"
-    # Nichos de farmacia alem de remedio (12/09): suplementos e dermocosmeticos.
-    # Angulo continua o mesmo do canal — preco, estudo serio, regulacao.
-    - "creatina estudo beneficio preco"
-    - "whey protein preco comparacao qualidade"
-    - "suplemento alimentar ANVISA regra"
-    - "vitamina suplemento academia estudo"
-    - "protetor solar dermocosmetico preco farmacia"
+    - "estudo clínico novo medicamento resultado"
+    - "nova terapia tratamento pesquisa resultado"
+    - "pesquisadores descobrem tratamento"
+    - "ensaio clínico fase 3 resultado"
+    - "pesquisa brasileira universidade medicamento"
+    - "novo tratamento diabetes estudo"
+    - "novo tratamento câncer estudo"
+    - "Alzheimer tratamento pesquisa"
+    - "obesidade medicamento estudo"
+    - "creatina estudo benefício"
+    - "vitamina D estudo"
+    - "suplemento estudo científico"
+    - "ômega 3 estudo"
+    - "probiótico estudo"
+    - "colágeno estudo pele"
+    - "protetor solar estudo dermatologia"
   # RESERVA: usadas so quando TODAS as noticias do dia ja foram cobertas.
-  # O objetivo e nunca pular um dia — se nao ha pauta de preco/regulacao,
-  # vale uma descoberta ou um tema de saude que traga gente para a plataforma.
-  # Sao mais amplas de proposito; nao passam pelo filtro must_match_any.
+  # Passam pelos mesmos filtros (must_match_any e block_words).
   fallback_queries:
-    - "nova descoberta medicina Brasil"
-    - "novo tratamento aprovado pesquisa"
-    - "estudo cientifico saude resultado"
-    - "avanco no tratamento de diabetes"
-    - "avanco no tratamento de cancer"
-    - "saude publica Brasil noticia hoje"
-    - "novo medicamento pesquisa clinica"
-    - "creatina pesquisa nova descoberta"
-    - "skincare cuidado com a pele dermatologista"
+    - "nova descoberta medicina"
+    - "estudo científico saúde resultado"
+    - "pesquisa médica nova descoberta"
+    - "novo medicamento pesquisa clínica"
+    - "estudo sono saúde"
+    - "estudo exercício físico saúde"
+    - "estudo alimentação saúde pesquisa"
+    - "dermatologia estudo pele"
   # Reddit tem pouco volume nesse tema em portugues; as listas TOP 5 vao se
   # apoiar nas noticias. Esvazie a lista se as fontes vierem fora de contexto.
   subreddits:
@@ -98,55 +99,92 @@ theme:
     - "farmacia"
   # RSS feeds are the copyright-safe, key-free news source (headlines + links).
   rss_feeds:
-    - "https://news.google.com/rss/search?q=%22medicamento+de+alto+custo%22+OR+%22pre%C3%A7o+de+medicamentos%22&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-    - "https://news.google.com/rss/search?q=ANVISA+medicamento+OR+%22farm%C3%A1cia+popular%22&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-    - "https://news.google.com/rss/search?q=CMED+reajuste+pre%C3%A7o+rem%C3%A9dio&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-    # Suplementos (whey/creatina/vitaminas) e dermocosmeticos — nichos de
-    # farmacia adicionados em 12/09.
-    - "https://news.google.com/rss/search?q=creatina+OR+%22whey+protein%22+OR+%22suplemento+alimentar%22&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-    - "https://news.google.com/rss/search?q=%22protetor+solar%22+OR+dermocosm%C3%A9tico+OR+skincare&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    - "https://news.google.com/rss/search?q=estudo+medicamento+OR+%22ensaio+cl%C3%ADnico%22&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    - "https://news.google.com/rss/search?q=%22nova+terapia%22+OR+%22novo+tratamento%22+pesquisa&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    - "https://news.google.com/rss/search?q=estudo+creatina+OR+vitamina+OR+suplemento&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    - "https://news.google.com/rss/search?q=pesquisadores+tratamento+OR+medicamento+descoberta&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    - "https://news.google.com/rss/search?q=%22protetor+solar%22+OR+dermatologia+estudo&hl=pt-BR&gl=BR&ceid=BR:pt-419"
   # Skip a story if its headline matches none of these (case-insensitive).
   # Empty list = accept everything the feeds return.
   must_match_any:
     - "medicament"
     - "remedio"
     - "remédio"
-    - "farmacia"
-    - "farmácia"
-    - "anvisa"
-    - "generico"
-    - "genérico"
     - "tratamento"
-    - "saude"
-    - "saúde"
-    # nichos ampliados 12/09 (sem "creme" nem "academia" sozinhos: passam
-    # manchete de culinaria e de Academia de Letras)
+    - "terapia"
+    - "estudo"
+    - "pesquisa"
+    - "ensaio clínico"
+    - "cientista"
+    - "descobr"
     - "creatina"
     - "whey"
-    - "suplemento"
+    - "suplement"
     - "vitamina"
-    - "proteina"
+    - "ômega"
+    - "probiótico"
     - "proteína"
-    - "colageno"
     - "colágeno"
-    - "dermocosm"
     - "protetor solar"
-    - "skincare"
-    - "cosmetic"
-    - "cosmétic"
+    - "dermatolog"
   # Never publish a story whose headline contains any of these.
   # Saude e tema sensivel: bloqueia promessa de cura, automedicacao e golpes.
+  # Comparacao sem acento e por PALAVRA inteira ("ans" nao pega
+  # "ansiedade"); termine com * para valer como prefixo ("proib*").
   block_words:
     - "cura milagrosa"
-    - "milagre"
+    - "milagr*"
     - "sorteio"
     - "cupom"
-    - "golpe"
-    - "falsificado"
+    - "golpe*"
+    - "falsific*"
     - "emagrecer rapido"
     # suplemento atrai pauta de doping/anabolizante — adjacencia ruim para a marca
-    - "anabolizante"
+    - "anabolizante*"
     - "doping"
+    # 28/12: regulacao, governo e planos de saude ficam de fora
+    - "plano de saude"
+    - "planos de saude"
+    - "operadora*"
+    - "ans"
+    - "anvisa"
+    - "sus"
+    - "farmacia popular"
+    - "governo*"
+    - "ministerio*"
+    - "ministr*"
+    - "prefeitura*"
+    - "secretaria*"
+    - "procon"
+    - "cmed"
+    - "justica"
+    - "tribuna*"
+    - "stf"
+    - "stj"
+    - "processo*"
+    - "camara"
+    - "senado"
+    - "deputad*"
+    - "lei"
+    - "projeto de lei"
+    - "politic*"
+    - "eleic*"
+    - "imposto*"
+    - "reajuste*"
+    - "recolh*"
+    - "suspen*"
+    - "proib*"
+    - "apreen*"
+    - "fiscaliza*"
+    - "interdit*"
+    # matéria de compra/afiliado ("5 opções para comprar", "32% off")
+    - "para comprar"
+    - "off"
+    - "compare"
+    - "desconto*"
+    - "promoc*"
+    - "oferta*"
+    - "black friday"
 
 # --------------------------------------------------------------------------
 # SCRIPT — how the narration is written.
@@ -180,10 +218,11 @@ script:
   groq_model: "openai/gpt-oss-120b"  # Groq model (GROQ_API_KEY pool)
   # Persona / editorial voice for the narration.
   style: >
-    Apresentador brasileiro claro e confiavel falando de saude e economia.
-    Direto, acolhedor, sem sensacionalismo e sem prometer cura. Frases curtas,
-    linguagem simples, como quem explica para um familiar. Nunca da conselho
-    medico nem indica dose: informa sobre precos, direitos e onde economizar.
+    Apresentador brasileiro claro e confiavel que explica ciencia da saude.
+    Direto, acolhedor, curioso, sem sensacionalismo e sem prometer cura. Frases
+    curtas, linguagem simples, como quem conta uma descoberta para um familiar.
+    Nunca da conselho medico nem indica dose: explica o que a pesquisa achou,
+    em que fase esta e o que isso significa na pratica.
   # Approx words. TTS ~= 165 wpm. The prompt enforces a min/max band around
   # this number, and a runtime guard speeds narration up (max 1.2x) if it
   # still runs past video.short.max_seconds. 125 words ~= 46s speech.
@@ -413,7 +452,7 @@ carousel:
   # (src/formats.py) e alterna tambem o tipo de abertura. "lista" e "mito" nao
   # mostram o app; "conta" so entra em noticia de preco. O que cada video usou
   # fica em output/format_history.json. Tire um nome da lista para desligar.
-  formats: [lista, pergunta, mito, conta, noticia]
+  formats: [estudo, lista, pergunta, mito, conta, noticia]
   # GANCHO. A primeira frase da narracao decide o scroll: curta, com numero,
   # pergunta ou contradicao, e nunca comecando com "licao de moral". Abaixo
   # disso o roteiro e recusado e o modelo e perguntado de novo (mesma escada).
