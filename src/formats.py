@@ -177,6 +177,16 @@ def choose(cfg: Config, item: NewsItem) -> tuple[Format, str]:
     if not fits:
         fits = {"noticia": FORMATS[-1]}
     past = _history(cfg)
+    # 28/12: the app may skip a video or two, never longer. After
+    # carousel.max_videos_without_app in a row, only formats with the app.
+    gap = int(cfg.get("carousel.max_videos_without_app", 2))
+    names = {f.name: f for f in FORMATS}
+    recent = [names.get(str(d.get("format"))) for d in past[-gap:]] if gap > 0 else []
+    if len(recent) == gap and all(f is not None and not f.has_app for f in recent):
+        with_app = {n: f for n, f in fits.items() if f.has_app}
+        if with_app:
+            print(f"  [carousel] {gap} videos in a row without the app — choosing a format with it")
+            fits = with_app
     fmt = fits[_oldest(list(fits), [str(d.get("format")) for d in past])]
     kinds = [k for k in fmt.openings if k != "numero" or _NUMBER.search(story)]
     # Rotate the openings WITHIN the format (a global rotation locked each

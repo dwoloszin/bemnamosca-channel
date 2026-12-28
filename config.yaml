@@ -453,6 +453,11 @@ carousel:
   # mostram o app; "conta" so entra em noticia de preco. O que cada video usou
   # fica em output/format_history.json. Tire um nome da lista para desligar.
   formats: [estudo, lista, pergunta, mito, conta, noticia]
+  # 28/12: estudo, lista e mito nao mostram o app. Depois deste numero de
+  # videos seguidos sem ele, o proximo usa um formato COM o app (pergunta,
+  # noticia ou conta), mesmo que a noticia seja um estudo: o bloco do app
+  # liga a economia ao que a pessoa ja compra na farmacia.
+  max_videos_without_app: 2
   # GANCHO. A primeira frase da narracao decide o scroll: curta, com numero,
   # pergunta ou contradicao, e nunca comecando com "licao de moral". Abaixo
   # disso o roteiro e recusado e o modelo e perguntado de novo (mesma escada).
