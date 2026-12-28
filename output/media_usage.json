@@ -173,8 +173,8 @@
       "last": "2026-12-27 08:20:47"
     },
     "assets/music/bed_energetic_clap.mp3": {
-      "uses": 33,
-      "last": "2026-12-24 08:16:28"
+      "uses": 34,
+      "last": "2026-12-28 08:21:12"
     },
     "assets/music/bed_modern_pop.mp3": {
       "uses": 33,
@@ -1945,8 +1945,8 @@
       "last": "2026-11-16 08:22:44"
     },
     "assets/images/ai/ai_20260821_pet-pharmacy-medicine-box.png": {
-      "uses": 1,
-      "last": "2026-11-16 08:22:44"
+      "uses": 2,
+      "last": "2026-12-28 08:20:14"
     },
     "assets/images/ai/ai_20260912_health-inspector-checking-medicine-packa.png": {
       "uses": 1,
@@ -2105,8 +2105,8 @@
       "last": "2026-11-22 08:14:40"
     },
     "assets/images/ai/ai_20260916_unlabeled-medicine-bottle-pharmacy.png": {
-      "uses": 1,
-      "last": "2026-11-22 08:14:40"
+      "uses": 2,
+      "last": "2026-12-28 08:20:14"
     },
     "assets/images/ai/ai_20260823_pharmacy-medicine-box-price-tag.png": {
       "uses": 1,
@@ -2685,8 +2685,8 @@
       "last": "2026-12-16 08:17:48"
     },
     "assets/images/ai/ai_20261212_worried-person-reading-medicine-label-co.png": {
-      "uses": 3,
-      "last": "2026-12-25 08:16:07"
+      "uses": 4,
+      "last": "2026-12-28 08:20:14"
     },
     "output/_work_carousel_feed/ai/ai_20261217_929ce991e5.png": {
       "uses": 1,
@@ -2963,19 +2963,37 @@
     "assets/images/ai/ai_20261223_senior-person-reading-medical-bill.png": {
       "uses": 1,
       "last": "2026-12-27 08:19:33"
+    },
+    "output/_work_carousel_feed/ai/ai_20261228_10411f5b28.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "output/_work_carousel_feed/ai/ai_20261228_441eed30d6.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "output/_work_carousel_feed/ai/ai_20261228_34fba21299.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "assets/images/ai/ai_20261130_person-checking-medicine-price-phone.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "assets/images/ai/ai_20261221_worried-person-holding-medicine-box.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "assets/images/ai/ai_20261215_calculator-budget-family-medicine.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
+    },
+    "assets/images/ai/ai_20261108_pharmacy-medicine-box-label.png": {
+      "uses": 1,
+      "last": "2026-12-28 08:20:14"
     }
   },
   "log": [
-    {
-      "time": "2026-08-14 19:53:33",
-      "output": "video.mp4",
-      "media": []
-    },
-    {
-      "time": "2026-08-14 19:55:55",
-      "output": "video.mp4",
-      "media": []
-    },
     {
       "time": "2026-08-14 20:00:47",
       "output": "video.mp4",
@@ -6065,6 +6083,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_upbeat_acoustic.mp3"
+    },
+    {
+      "time": "2026-12-28 08:20:14",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261228_10411f5b28.png",
+        "output/_work_carousel_feed/ai/ai_20261228_441eed30d6.png",
+        "output/_work_carousel_feed/ai/ai_20261228_34fba21299.png",
+        "assets/images/ai/ai_20260821_pet-pharmacy-medicine-box.png",
+        "assets/images/ai/ai_20261212_worried-person-reading-medicine-label-co.png",
+        "assets/images/ai/ai_20261130_person-checking-medicine-price-phone.png",
+        "assets/images/ai/ai_20261221_worried-person-holding-medicine-box.png",
+        "assets/images/ai/ai_20261215_calculator-budget-family-medicine.png",
+        "assets/images/ai/ai_20260916_unlabeled-medicine-bottle-pharmacy.png",
+        "assets/images/ai/ai_20261108_pharmacy-medicine-box-label.png"
+      ]
+    },
+    {
+      "time": "2026-12-28 08:21:12",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_energetic_clap.mp3"
     }
   ]
 }

@@ -138,7 +138,8 @@
     "mesintoprivilegiadadizpacientequeusaremdiocontravoltadocncer": 1798111101.1334543,
     "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334,
     "arbitragemnoscontratosdeplanodesade": 1798283875.751812,
-    "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062
+    "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062,
+    "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl": 1798457010.7084398
   },
   "entries": [
     {
@@ -3621,6 +3622,28 @@
             "rem",
             "semestre",
             "sus"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798457010.7084398,
+      "date": "2026-12-28 08:23",
+      "kind": "carousel",
+      "title": "Anvisa recolhe lotes de 3 rem\u00e9dios",
+      "stories": [
+        {
+          "key": "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl",
+          "title": "Anvisa recolhe tr\u00eas medicamentos e suspende venda de manipulados e suplemento infantil",
+          "tokens": [
+            "anvisa",
+            "infantil",
+            "manipulados",
+            "medicamentos",
+            "recolhe",
+            "suplemento",
+            "suspende",
+            "venda"
           ]
         }
       ]
