@@ -33,6 +33,8 @@ _MODEL_COST = {
     "eleven_turbo_v2_5": 0.5,
     "eleven_flash_v2_5": 0.5,
     "eleven_multilingual_v2": 1.0,
+    "eleven_v3": 1.0,
+    "eleven_v4": 1.0,
 }
 
 _EXHAUST_DAYS = 30
@@ -125,6 +127,10 @@ def _words_from_alignment(text: str, alignment: dict) -> list[Word]:
     aligned = "".join(chars)
     # The API echoes the input text; index words directly into the timing arrays.
     source = aligned if len(aligned) == len(starts) else text
+    # Delivery tags ([whispers], [warmly]) are echoed in the alignment but are
+    # not spoken words: blank them out so they never reach the subtitles.
+    from .voice_tags import TAG
+    source = TAG.sub(lambda m: " " * len(m.group(0)), source)
     words: list[Word] = []
     for m in re.finditer(r"\S+", source):
         s, e = m.start(), m.end() - 1
@@ -186,10 +192,11 @@ def synthesize_elevenlabs(text: str, out_path: str | Path, cfg: Config, *,
     # block opens with a fresh, flat "first sentence" prosody and the joins
     # sound like five different takes. previous_text / next_text let the
     # model carry the intonation across the cut.
+    from .voice_tags import strip_tags
     if previous_text:
-        payload_extra["previous_text"] = previous_text[-600:]
+        payload_extra["previous_text"] = strip_tags(previous_text)[-600:]
     if next_text:
-        payload_extra["next_text"] = next_text[:600]
+        payload_extra["next_text"] = strip_tags(next_text)[:600]
     speed = cfg.get("tts.elevenlabs.speed", None)
 
     out_path = Path(out_path)
@@ -226,7 +233,10 @@ def synthesize_elevenlabs(text: str, out_path: str | Path, cfg: Config, *,
                     "voice_settings": {
                         "stability": float(cfg.get("tts.elevenlabs.stability", 0.5)),
                         "similarity_boost": float(cfg.get("tts.elevenlabs.similarity", 0.75)),
-                        "style": float(cfg.get("tts.elevenlabs.style", 0.2)),
+                        # v3/v4 take their expression from the text and its
+                        # tags; the approved 29/12 sample sent no style.
+                        **({} if model_id.startswith(("eleven_v3", "eleven_v4")) else
+                           {"style": float(cfg.get("tts.elevenlabs.style", 0.2))}),
                         **({"speed": float(speed)} if speed else {}),
                     },
                 },

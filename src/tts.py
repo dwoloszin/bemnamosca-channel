@@ -98,6 +98,12 @@ def synthesize_auto(text: str, out_path: str | Path, cfg, *,
         except Exception as exc:  # noqa: BLE001
             print(f"  [tts] number normalization failed ({exc}) — using raw text")
 
+    # Delivery tags are read aloud as words by any voice that does not support
+    # them, so they only survive on ElevenLabs v3/v4.
+    from .voice_tags import strip_tags, supports_tags
+    if not supports_tags(cfg):
+        text = strip_tags(text)
+
     if provider == "elevenlabs":
         try:
             from .tts_elevenlabs import synthesize_elevenlabs
@@ -117,12 +123,12 @@ def synthesize_auto(text: str, out_path: str | Path, cfg, *,
     if provider == "groq":
         try:
             from .tts_groq import synthesize_groq
-            return synthesize_groq(text, out_path, cfg)
+            return synthesize_groq(strip_tags(text), out_path, cfg)
         except Exception as exc:  # noqa: BLE001
             print(f"  [tts] Groq TTS unavailable ({exc}) — falling back to edge-tts")
 
     return synthesize(
-        text, out_path,
+        strip_tags(text), out_path,
         voice=cfg.get("tts.voice", "en-US-GuyNeural"),
         rate=cfg.get("tts.rate", "+0%"),
         volume=cfg.get("tts.volume", "+0%"),

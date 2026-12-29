@@ -777,7 +777,13 @@ def render_carousel_video(cfg: Config, slides: list[Slide], item: NewsItem,
     workdir = cfg.output_dir / "_work_carousel"
     workdir.mkdir(parents=True, exist_ok=True)
 
-    script = _script_from_slides(cfg, slides, item.clean_title)
+    # Delivery tags for the voice only (src/voice_tags.py); slides, captions
+    # and subtitles keep the approved text.
+    from dataclasses import replace
+    from .voice_tags import add_tags
+    spoken = add_tags(cfg, [s.narration for s in slides])
+    script = _script_from_slides(cfg, [replace(s, narration=n) for s, n in zip(slides, spoken)],
+                                 item.clean_title)
     voice = pipeline._synthesize_script(script, cfg, workdir)
     if not voice.blocks:
         print("  [carousel] no narration produced — skipping the video")
