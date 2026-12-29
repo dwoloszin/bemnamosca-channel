@@ -197,9 +197,33 @@ def choose(cfg: Config, item: NewsItem) -> tuple[Format, str]:
                                 if d.get("format") == fmt.name])
 
 
+# 29/12: after the closing question, SOME videos invite a comment. The user
+# asked for it "quando possível", and warned that doing it every time turns
+# into a routine YouTube may treat as engagement bait — so it is rationed,
+# worded differently each time, and only follows a real question.
+INVITES = (
+    "Me conta aqui nos comentários.",
+    "Conta pra gente aqui embaixo.",
+    "Quero saber a sua resposta nos comentários.",
+    "Se quiser, responde aqui nos comentários.",
+    "Deixa a sua experiência nos comentários.",
+)
+
+
+def choose_invite(cfg: Config, last_narration: str) -> str:
+    """The invitation for this video, or "" (no question, or one was used recently)."""
+    every = int(cfg.get("carousel.comment_invite_every", 2))
+    if every <= 0 or not (last_narration or "").rstrip().endswith("?"):
+        return ""
+    past = _history(cfg)
+    if any(d.get("invite") for d in past[-(every - 1):]) if every > 1 else False:
+        return ""
+    return _oldest(list(INVITES), [str(d.get("invite")) for d in past])
+
+
 def remember(cfg: Config, fmt: str, opening: str, headline: str,
-             youtube_id: str | None = None) -> None:
+             youtube_id: str | None = None, invite: str = "") -> None:
     entry = {"date": time.strftime("%Y-%m-%d"), "format": fmt, "opening": opening,
-             "headline": headline, "youtube_id": youtube_id or ""}
+             "headline": headline, "youtube_id": youtube_id or "", "invite": invite}
     _path(cfg).write_text(json.dumps((_history(cfg) + [entry])[-400:],
                                      ensure_ascii=False, indent=1), encoding="utf-8")

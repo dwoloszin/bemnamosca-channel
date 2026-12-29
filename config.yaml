@@ -458,6 +458,11 @@ carousel:
   # noticia ou conta), mesmo que a noticia seja um estudo: o bloco do app
   # liga a economia ao que a pessoa ja compra na farmacia.
   max_videos_without_app: 2
+  # 29/12: convite leve para comentar ("Me conta aqui nos comentarios.")
+  # depois da pergunta final, no maximo 1 a cada N videos, frase sempre
+  # diferente (src/formats.py INVITES). Toda vez vira rotina e pode parecer
+  # isca de engajamento. 0 desliga.
+  comment_invite_every: 2
   # GANCHO. A primeira frase da narracao decide o scroll: curta, com numero,
   # pergunta ou contradicao, e nunca comecando com "licao de moral". Abaixo
   # disso o roteiro e recusado e o modelo e perguntado de novo (mesma escada).

@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import Config
-from .formats import (APP_ROLES, LABELS, OPENINGS, Format, choose,
+from .formats import (APP_ROLES, LABELS, OPENINGS, Format, choose, choose_invite,
                       opening_issue, remember)
 from .news import NewsItem, fetch_news
 from .story_facts import gather, invented_numbers, unsupported_claims
@@ -1139,6 +1139,10 @@ def make_carousel(cfg: Config, topic: str | None = None,
     slides = write_carousel(cfg, item, fmt, opening)
     if not slides:
         return None
+    invite = choose_invite(cfg, slides[-1].narration)
+    if invite:
+        slides[-1].narration = f"{slides[-1].narration.rstrip()} {invite}"
+        print(f"  [carousel] comment invitation: {invite}")
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
     pkg = cfg.output_dir / "carousels" / f"carousel_{stamp}"
@@ -1247,7 +1251,7 @@ def make_carousel(cfg: Config, topic: str | None = None,
     # run that died mid-render must not burn the story for future days.
     hist.record("carousel", slides[0].headline if slides else item.clean_title,
                 [item])
-    remember(cfg, fmt.name, opening, slides[0].headline, video_id)
+    remember(cfg, fmt.name, opening, slides[0].headline, video_id, invite)
 
     print(f"\nCarousel package: {pkg}")
     print(f"  {len(slides)} slides + carousel.txt (caption) + post.txt (single post)")
