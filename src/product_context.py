@@ -135,6 +135,12 @@ def bridge_allowed(cfg: Config, story: str) -> tuple[bool, str]:
         t = _fold(str(term)).strip()
         if not t:
             continue
+        # "uti$" = the whole word only. 29/12: "uti" as a prefix skipped
+        # "Ômega 3: como utilizar", and "bebe" would skip "beber água".
+        if t.endswith("$"):
+            if re.search(r"\b" + re.escape(t[:-1].strip()) + r"\b", folded):
+                return False, str(term)
+            continue
         words = t.split()
         if len(words) == 1:
             # Anchored at a WORD START, not anywhere in the string. A bare
