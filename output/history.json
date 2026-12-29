@@ -139,7 +139,8 @@
     "anvisadeterminarecolhimentodeflordesalesuspendeoutrosproduto": 1798197526.018334,
     "arbitragemnoscontratosdeplanodesade": 1798283875.751812,
     "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062,
-    "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl": 1798457010.7084398
+    "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl": 1798457010.7084398,
+    "usodoprotetorsolaraumentamastaxadecncerdepeletambm": 1798543156.001663
   },
   "entries": [
     {
@@ -3644,6 +3645,29 @@
             "suplemento",
             "suspende",
             "venda"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798543156.001663,
+      "date": "2026-12-29 08:19",
+      "kind": "carousel",
+      "title": "O paradoxo do protetor solar",
+      "stories": [
+        {
+          "key": "usodoprotetorsolaraumentamastaxadecncerdepeletambm",
+          "title": "Uso do protetor solar aumenta, mas taxa de c\u00e2ncer de pele tamb\u00e9m",
+          "tokens": [
+            "aumenta",
+            "mas",
+            "ncer",
+            "pele",
+            "protetor",
+            "solar",
+            "tamb",
+            "taxa",
+            "uso"
           ]
         }
       ]
