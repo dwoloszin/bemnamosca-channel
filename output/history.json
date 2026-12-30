@@ -140,7 +140,8 @@
     "arbitragemnoscontratosdeplanodesade": 1798283875.751812,
     "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062,
     "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl": 1798457010.7084398,
-    "usodoprotetorsolaraumentamastaxadecncerdepeletambm": 1798543156.001663
+    "usodoprotetorsolaraumentamastaxadecncerdepeletambm": 1798543156.001663,
+    "peptdeosganhamespaonaestticaepesquisaapontabenefcios": 1798629896.1452584
   },
   "entries": [
     {
@@ -3668,6 +3669,30 @@
             "tamb",
             "taxa",
             "uso"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798629896.1452584,
+      "date": "2026-12-30 08:24",
+      "kind": "carousel",
+      "title": "Pept\u00eddeos na pele: o que dizem os estudos",
+      "stories": [
+        {
+          "key": "peptdeosganhamespaonaestticaepesquisaapontabenefcios",
+          "title": "Pept\u00eddeos ganham espa\u00e7o na est\u00e9tica e pesquisa aponta benef\u00edcios",
+          "tokens": [
+            "aponta",
+            "benef",
+            "cios",
+            "deos",
+            "espa",
+            "est",
+            "ganham",
+            "pept",
+            "pesquisa",
+            "tica"
           ]
         }
       ]

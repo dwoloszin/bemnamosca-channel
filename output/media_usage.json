@@ -165,8 +165,8 @@
       "last": "2026-08-20 10:03:11"
     },
     "assets/music/bed_calm_piano.mp3": {
-      "uses": 34,
-      "last": "2026-12-26 08:16:13"
+      "uses": 35,
+      "last": "2026-12-30 08:22:38"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
       "uses": 34,
@@ -617,8 +617,8 @@
       "last": "2026-09-13 08:19:42"
     },
     "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg": {
-      "uses": 42,
-      "last": "2026-12-25 08:16:07"
+      "uses": 43,
+      "last": "2026-12-30 08:19:30"
     },
     "output/_work_carousel_feed/pexels/a0665dc582a933cc.jpg": {
       "uses": 4,
@@ -1061,12 +1061,12 @@
       "last": "2026-10-20 08:24:29"
     },
     "img-channel/vertical/app_creme_hidratante_clinique.jpg": {
-      "uses": 6,
-      "last": "2026-12-16 08:17:48"
+      "uses": 7,
+      "last": "2026-12-30 08:19:30"
     },
     "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg": {
-      "uses": 6,
-      "last": "2026-12-16 08:17:48"
+      "uses": 7,
+      "last": "2026-12-30 08:19:30"
     },
     "output/_work_carousel_feed/pexels/0ba498c8c2fcbe63.jpg": {
       "uses": 1,
@@ -1837,8 +1837,8 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_colageno_dermup.jpg": {
-      "uses": 3,
-      "last": "2026-12-14 08:26:25"
+      "uses": 4,
+      "last": "2026-12-30 08:19:30"
     },
     "output/_work_carousel_feed/pexels/8fbdaa46dc11e475.jpg": {
       "uses": 1,
@@ -1953,8 +1953,8 @@
       "last": "2026-11-16 08:22:44"
     },
     "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg": {
-      "uses": 5,
-      "last": "2026-12-11 08:26:56"
+      "uses": 6,
+      "last": "2026-12-30 08:19:30"
     },
     "assets/images/ai/ai_20260920_banned-product-pharmacy-shelf.png": {
       "uses": 1,
@@ -3019,19 +3019,29 @@
     "assets/images/ai/ai_20261220_senior-holding-prescription-bottle.png": {
       "uses": 1,
       "last": "2026-12-29 08:16:26"
+    },
+    "output/_work_carousel_feed/ai/ai_20261230_3424ad5f04.png": {
+      "uses": 1,
+      "last": "2026-12-30 08:19:30"
+    },
+    "output/_work_carousel_feed/ai/ai_20261230_28ab597f7c.png": {
+      "uses": 1,
+      "last": "2026-12-30 08:19:30"
+    },
+    "output/_work_carousel_feed/ai/ai_20261230_a23e3745c6.png": {
+      "uses": 1,
+      "last": "2026-12-30 08:19:30"
+    },
+    "assets/images/ai/ai_20261101_elderly-woman-reading-letter.png": {
+      "uses": 1,
+      "last": "2026-12-30 08:19:30"
+    },
+    "assets/images/ai/ai_20261124_medical-research-laboratory-pill.png": {
+      "uses": 1,
+      "last": "2026-12-30 08:19:30"
     }
   },
   "log": [
-    {
-      "time": "2026-08-14 21:14:21",
-      "output": "video.mp4",
-      "media": []
-    },
-    {
-      "time": "2026-08-14 21:18:55",
-      "output": "video.mp4",
-      "media": []
-    },
     {
       "time": "2026-08-14 21:35:19",
       "output": "video.mp4",
@@ -6145,6 +6155,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_modern_pop.mp3"
+    },
+    {
+      "time": "2026-12-30 08:19:30",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261230_3424ad5f04.png",
+        "output/_work_carousel_feed/ai/ai_20261230_28ab597f7c.png",
+        "output/_work_carousel_feed/ai/ai_20261230_a23e3745c6.png",
+        "img-channel/vertical/app_colageno_dermup.jpg",
+        "img-channel/vertical/app_creme_antirrugas_skinceuticals.jpg",
+        "assets/images/ai/ai_20261101_elderly-woman-reading-letter.png",
+        "assets/images/ai/ai_20261124_medical-research-laboratory-pill.png",
+        "assets/images/ai/ai_20260821_woman-reading-price-label-pharmacy.jpg",
+        "img-channel/vertical/app_creme_hidratante_clinique.jpg",
+        "img-channel/vertical/app_kit_vitaminas_whey_creatina.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-30 08:22:38",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_calm_piano.mp3"
     }
   ]
 }
