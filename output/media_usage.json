@@ -169,8 +169,8 @@
       "last": "2026-12-30 08:22:38"
     },
     "assets/music/bed_upbeat_acoustic.mp3": {
-      "uses": 34,
-      "last": "2026-12-27 08:20:47"
+      "uses": 35,
+      "last": "2026-12-31 08:19:51"
     },
     "assets/music/bed_energetic_clap.mp3": {
       "uses": 34,
@@ -3039,19 +3039,49 @@
     "assets/images/ai/ai_20261124_medical-research-laboratory-pill.png": {
       "uses": 1,
       "last": "2026-12-30 08:19:30"
+    },
+    "output/_work_carousel_feed/ai/ai_20261231_5c9f9d9765.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "output/_work_carousel_feed/ai/ai_20261231_36e2695172.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "output/_work_carousel_feed/ai/ai_20261231_bb0188630b.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261020_sunscreen-lotion-cosmetics-shelf.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261004_sunscreen-stick-skin-care.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261201_health-inspector-checking-product.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261216_woman-applying-face-cream-mirror.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20260821_pharmacy-medicine-box-shelf.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261216_person-checking-pharmacy-receipt-expensi.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
+    },
+    "assets/images/ai/ai_20261207_pharmacy-shelf-supplements-pills.png": {
+      "uses": 1,
+      "last": "2026-12-31 08:17:32"
     }
   },
   "log": [
-    {
-      "time": "2026-08-14 21:35:19",
-      "output": "video.mp4",
-      "media": []
-    },
-    {
-      "time": "2026-08-14 21:55:31",
-      "output": "video.mp4",
-      "media": []
-    },
     {
       "time": "2026-08-15 11:04:54",
       "output": "video.mp4",
@@ -6177,6 +6207,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_calm_piano.mp3"
+    },
+    {
+      "time": "2026-12-31 08:17:32",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20261231_5c9f9d9765.png",
+        "output/_work_carousel_feed/ai/ai_20261231_36e2695172.png",
+        "output/_work_carousel_feed/ai/ai_20261231_bb0188630b.png",
+        "assets/images/ai/ai_20261020_sunscreen-lotion-cosmetics-shelf.png",
+        "assets/images/ai/ai_20261004_sunscreen-stick-skin-care.png",
+        "assets/images/ai/ai_20261201_health-inspector-checking-product.png",
+        "assets/images/ai/ai_20261216_woman-applying-face-cream-mirror.png",
+        "assets/images/ai/ai_20260821_pharmacy-medicine-box-shelf.png",
+        "assets/images/ai/ai_20261216_person-checking-pharmacy-receipt-expensi.png",
+        "assets/images/ai/ai_20261207_pharmacy-shelf-supplements-pills.png"
+      ]
+    },
+    {
+      "time": "2026-12-31 08:19:51",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_upbeat_acoustic.mp3"
     }
   ]
 }

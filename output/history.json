@@ -141,7 +141,8 @@
     "remdiopembrolizumabepodechegaraosusnoprimeirosemestrede2027": 1798370531.4322062,
     "anvisarecolhetrsmedicamentosesuspendevendademanipuladosesupl": 1798457010.7084398,
     "usodoprotetorsolaraumentamastaxadecncerdepeletambm": 1798543156.001663,
-    "peptdeosganhamespaonaestticaepesquisaapontabenefcios": 1798629896.1452584
+    "peptdeosganhamespaonaestticaepesquisaapontabenefcios": 1798629896.1452584,
+    "dermatologistaorientasobreimportnciadoscuidadosdiriosnapreve": 1798716175.5260932
   },
   "entries": [
     {
@@ -3693,6 +3694,31 @@
             "pept",
             "pesquisa",
             "tica"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798716175.5260932,
+      "date": "2026-12-31 08:22",
+      "kind": "carousel",
+      "title": "Anvisa alerta sobre c\u00e2ncer de pele",
+      "stories": [
+        {
+          "key": "dermatologistaorientasobreimportnciadoscuidadosdiriosnapreve",
+          "title": "Dermatologista orienta sobre import\u00e2ncia dos cuidados di\u00e1rios na preven\u00e7\u00e3o do c\u00e2ncer de pele",
+          "tokens": [
+            "cuidados",
+            "dermatologista",
+            "dos",
+            "import",
+            "ncer",
+            "ncia",
+            "orienta",
+            "pele",
+            "preven",
+            "rios",
+            "sobre"
           ]
         }
       ]
