@@ -671,7 +671,7 @@ def render(cfg: Config, pkg: Path) -> Path:
     c = meta["conteudo"]
     data, items = cd.week_items(cfg, refresh=False)
     it = next(i for i in items if i.id == meta["id"])
-    d = str(data.get("gerado_em", "")).split("-")
+    d = str(data.get("gerado_em") or "")[:10].split("-")
     date_label = f"{d[2]}/{d[1]}/{d[0]}" if len(d) == 3 else ""
     work = pkg / "video"
     work.mkdir(exist_ok=True)

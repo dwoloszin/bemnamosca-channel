@@ -463,21 +463,145 @@ def platform_texts(cfg: Config, it: cd.Item, c: dict, sources: list[str],
         src_line + " " + _SEAL,
         _tags(it, "facebook")])
 
-    t["linkedin"] = "\n\n".join([
-        c["linkedin"].strip(),
-        _price_list(it, date_label, bullet="→"),
-        care,
-        src_line + " " + _SEAL + " (Link no primeiro comentário.)",
-        _tags(it, "linkedin")])
-
-    t["linkedin_pagina"] = "\n\n".join([
-        c["linkedin_pagina"].strip(),
-        _price_list(it, date_label, limit=3, bullet="→"),
-        _SEAL,
-        _tags(it, "linkedin_pagina")])
-
-    t["linkedin_comentario"] = f"Todas as opções e preços no app: {_url(cfg, 'linkedin', it)}"
+    t["linkedin"] = _li_from_item(it, c["linkedin"], date_label, care, src_line)
+    t["linkedin_pagina"] = _li_from_item(it, c["linkedin_pagina"], date_label, None, None, limit=3)
+    t["linkedin_comentario"] = f"🔗 Todas as opções e preços no app: {_url(cfg, 'linkedin', it)}"
     return t
+
+
+# LinkedIn: plain text only (no markdown), so structure comes from short
+# paragraphs, blank lines and a few emoji used as section markers. The first
+# line is what shows before "...ver mais": the hook goes alone there.
+_LI_HOOK = {"diabetes": "🩺", "câncer": "🎗️", "canetas": "💊"}
+
+
+def _sentences(txt: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\"“(])", txt) if x.strip()]
+
+
+def _li_tones(it: cd.Item, limit: int | None) -> tuple[dict[str, str], str]:
+    """label -> tone of the rows the item shows, plus the legend for 'alt'."""
+    rows, _ = rows_for(it, limit or 99)
+    ladder = len(it.products) == 1 and bool(it.siblings) and not it.is_strips
+    alt = "👉 dose desta análise" if ladder else "✅ menor custo" if it.is_strips else "✅ menor preço"
+    return {r.label: r.tone for r in rows}, alt
+
+
+def _li_price_block(it: cd.Item, title: str, date_label: str,
+                    rows: list[tuple[str, str, str]], more: int, limit: int | None) -> str:
+    """rows: (label, price text, sub). Tones come from the item (by label)."""
+    tones, alt_legend = _li_tones(it, limit)
+    alt_mark = alt_legend.split()[0]
+    out = [f"📊 {title}", f"Mediana entre redes de farmácia, {date_label}", ""]
+    used = set()
+    for label, text, sub in rows:
+        tone = tones.get(label, "normal")
+        if tone == "normal" and "marca original" in sub and not it.is_strips:
+            tone = "ref"
+        used.add(tone)
+        mark = alt_mark if tone == "alt" else "🏷️" if tone == "ref" else "▫️"
+        out.append(f"{mark} {label}: {text}" + (f" ({sub})" if sub else ""))
+    if more:
+        out.append(f"➕ mais {more} opções no app")
+    legend = ([alt_legend] if "alt" in used else []) + ([("🏷️ aparelho mais barato" if it.is_strips else "🏷️ marca de referência")] if "ref" in used else [])
+    if legend:
+        out += ["", " · ".join(legend)]
+    return "\n".join(out)
+
+
+def _linkedin(it: cd.Item, narrative: str, price_block: str, money: str,
+              care: str | None, src_line: str | None, tags: str) -> str:
+    sents = [x for para in narrative.strip().split("\n") for x in _sentences(para)]
+    question = sents.pop() if sents and sents[-1].endswith("?") else ""
+    hook = sents.pop(0) if sents else ""
+    body, cur = [], []
+    for x in sents:                      # paragraphs of at most 2 sentences
+        cur.append(x)
+        if len(cur) == 2 or len(" ".join(cur)) > 260:
+            body.append(" ".join(cur)); cur = []
+    if cur:
+        body.append(" ".join(cur))
+    parts = [f"{_LI_HOOK.get(it.tema, '💊')} {hook}" if hook else "", *body, price_block]
+    if money:
+        parts.append(money)
+    if care:
+        parts.append("⚕️ " + care)
+    if question:
+        parts.append("💬 " + question)
+    tail = [f"🔎 {src_line}"] if src_line else []
+    tail += [f"ℹ️ {_SEAL}", "👇 Link com todas as opções no primeiro comentário."]
+    parts.append("\n".join(tail))
+    parts.append(tags)
+    return "\n\n".join(x for x in parts if x)
+
+
+def _li_from_item(it: cd.Item, narrative: str, date_label: str, care: str | None,
+                  src_line: str | None, limit: int | None = None) -> str:
+    rows, more = rows_for(it, limit or 99)
+    title = ("Custo por mês com 3 testes ao dia (fita + aparelho do mesmo sistema)"
+             if it.is_strips else f"Preços | {it.comparacao}")
+    block = _li_price_block(it, title, date_label, [(r.label, r.text, r.sub) for r in rows], more, limit)
+    money = ""
+    if (it.ref and it.alt and it.economia and it.alt is not it.ref and not limit
+            and f"{cd.pct(it.economia)}%" not in narrative):
+        money = (f"💰 {it.alt.name} custa {cd.pct(it.economia)}% menos que {it.ref.name}: "
+                 f"{cd.brl(it.ref.price - it.alt.price)} a menos {cd._per(it)}.")
+    return _linkedin(it, narrative, block, money, care, src_line,
+                     _tags(it, "linkedin_pagina" if limit else "linkedin"))
+
+
+_OLD_ROW = re.compile(r"^→ (.+?): (R\$ [^()]+?)(?: \((.*)\))?$")
+
+
+def _li_from_old(it: cd.Item, old: str, limit: int | None) -> str:
+    """Reformat an already-built LinkedIn text without touching its numbers
+    (data may have changed since: text, video and list must keep agreeing)."""
+    parts = old.strip().split("\n\n")
+    k = next(n for n, x in enumerate(parts) if re.match(r"(Preço, |Custo por mês)", x))
+    narrative = "\n".join(parts[:k])
+    lines = parts[k].split("\n")
+    m = re.match(r"(?:Preço, )?(.+?) — mediana entre redes, (.+?):$", lines[0])
+    title = m[1] if it.is_strips else f"Preços | {m[1]}"
+    rows, more = [], 0
+    for ln in lines[1:]:
+        mm = re.match(r"^→ \+ (\d+) outras", ln)
+        if mm:
+            more = int(mm[1]); continue
+        r = _OLD_ROW.match(ln)
+        if r:
+            rows.append((r[1], r[2].strip(), r[3] or ""))
+    block = _li_price_block(it, title, m[2], rows, more, limit)
+    rest = parts[k + 1:]
+    tags = rest[-1] if rest and rest[-1].startswith("#") else ""
+    care = next((x for x in rest if x.startswith("Mesmo princípio") or x.startswith("Fita e aparelho")), None) \
+        if not limit else None
+    src = next((x for x in rest if x.startswith("Fontes:")), "")
+    src_line = src.split(" Bem na Mosca é")[0] if src and not limit else None
+    return _linkedin(it, narrative, block, "", care, src_line, tags)
+
+
+def relinkedin(cfg: Config, pkg: Path) -> None:
+    """Rewrite only the LinkedIn files of a package, from its own texts."""
+    old = (pkg / "linkedin.txt").read_text(encoding="utf-8")
+    if old.lstrip()[:1] in _LI_HOOK.values() or old.startswith(("💊", "🩺", "🎗")):
+        print(f"  [campanha] {pkg.name}: já está no formato novo")
+        return
+    data = cd.load(cfg, refresh=False)
+    pool = cd.load(cfg, "pool/latest.json", refresh=False)
+    pid = pkg.name.split("_", 2)[2]
+    g = next((g for g in data.get("itens") or data.get("grupos") or []
+              if (g.get("id") or "").startswith(pid[:40])), None)
+    if g is None:
+        print(f"  [campanha] {pkg.name}: item não está mais nos dados")
+        return
+    it = cd.to_item(g, pool, data.get("semana", ""))
+    page = (pkg / "linkedin_pagina.txt").read_text(encoding="utf-8")
+    (pkg / "linkedin.txt").write_text(_li_from_old(it, old, None) + "\n", encoding="utf-8")
+    (pkg / "linkedin_pagina.txt").write_text(_li_from_old(it, page, 3) + "\n", encoding="utf-8")
+    com = pkg / "linkedin_comentario.txt"
+    if com.exists() and not com.read_text(encoding="utf-8").startswith("🔗"):
+        com.write_text("🔗 " + com.read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"  [campanha] linkedin refeito: {pkg.name}")
 
 
 # --------------------------------------------------------------------------
@@ -518,7 +642,8 @@ def build_item(cfg: Config, it: cd.Item, when: date, week_dir: Path, n: int,
 
 
 def _date_label(data: dict) -> str:
-    d = str(data.get("gerado_em", date.today().isoformat())).split("-")
+    # gerado_em may carry a time ("2027-01-01T22:04:47Z"): keep the date only
+    d = str(data.get("gerado_em") or date.today().isoformat())[:10].split("-")
     return f"{d[2]}/{d[1]}/{d[0]}"
 
 
@@ -534,6 +659,11 @@ def run(cfg: Config, args: list[str]) -> int:
         if not pkg.is_absolute():
             pkg = pkg.resolve() if pkg.exists() else cd.campaign_dir(cfg) / args[1]
         return 0 if publish_youtube(cfg, pkg) else 1
+    if cmd == "linkedin":
+        for a in args[1:]:
+            pkg = Path(a) if Path(a).exists() else cd.campaign_dir(cfg) / a
+            relinkedin(cfg, pkg.resolve())
+        return 0
     if cmd == "instagram":
         if len(args) >= 2 and args[1] == "stage":           # stage existing packages
             for a in args[2:]:
