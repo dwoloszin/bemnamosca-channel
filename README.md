@@ -199,3 +199,6 @@ python scripts\fetch_today.py
 
 python scripts\fetch_today.py 2026-10-04   # um dia específico
 
+# o mesmo comando tambem baixa o pacote da campanha "Radar de precos" (dias com post)
+# -> output\campanha\<semana>\<NN_data_item>\ (video.mp4, slides, post_unico.jpg, textos por rede)
+

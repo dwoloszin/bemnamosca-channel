@@ -8,6 +8,10 @@ What you get, same layout as a local run:
                                   /linkedin.jpg     -> LinkedIn (perfil), imagem
                                   /linkedin.txt     -> LinkedIn (perfil), texto + link p/ 1o comentario
                                   /slide_1..5.jpg + carousel.txt (se quiser postar os slides)
+    output/campanha/<semana>/<NN_data_item>/        -> pacote do Radar de precos (campanha),
+                                  /video.mp4, slide_1..6.jpg, post_unico.jpg
+                                  /tiktok.txt, instagram_*.txt, facebook.txt, linkedin*.txt
+                                  (so nos dias com post da campanha)
 Needs the GitHub CLI logged in (`gh auth status`).
 """
 from __future__ import annotations
@@ -25,6 +29,59 @@ DEST = ROOT / "output"
 
 def main() -> int:
     day = sys.argv[1] if len(sys.argv) > 1 else None
+    rc = daily(day)
+    campaign(day)
+    return rc
+
+
+def campaign(day: str | None) -> int:
+    """The campaign workflow's package of the day, if that day had a post.
+    Merged into output/campanha/<semana>/<pacote>/ (local meta files kept)."""
+    import shutil
+    out = subprocess.run(
+        ["gh", "run", "list", "--repo", REPO, "--workflow", "campaign", "--limit", "30",
+         "--json", "databaseId,conclusion,createdAt,event"],
+        capture_output=True, text=True)
+    if out.returncode != 0:
+        return 1
+    runs = [r for r in json.loads(out.stdout) if r["conclusion"] == "success"]
+    if day:
+        runs = [r for r in runs if r["createdAt"].startswith(day)]
+    elif runs:
+        runs = [r for r in runs if r["createdAt"][:10] == runs[0]["createdAt"][:10]]
+    tmp = DEST / "_artifact_campanha"
+    for run in runs:
+        rid = run["databaseId"]
+        q = subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs/{rid}/artifacts",
+                            "--jq", "[.artifacts[].size_in_bytes] | add // 0"],
+                           capture_output=True, text=True)
+        if q.returncode == 0 and q.stdout.strip().isdigit() and int(q.stdout.strip()) < 1_000_000:
+            continue                                   # log only: no post that run
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["gh", "run", "download", str(rid), "--repo", REPO, "--dir", str(tmp)],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            continue
+        pkgs = sorted(p.parent for p in tmp.glob("campanha-*/campanha/*/*/video.mp4"))
+        if not pkgs:
+            continue
+        print(f"campanha: execucao {rid} ({run['createdAt'][:16].replace('T', ' ')} UTC)")
+        for pkg in pkgs:
+            target = DEST / "campanha" / pkg.parent.name / pkg.name
+            target.mkdir(parents=True, exist_ok=True)
+            for f in pkg.iterdir():
+                if f.is_file():
+                    shutil.copyfile(f, target / f.name)
+            print(f"-> {target}")
+            print("   " + "  ".join(sorted(f.name for f in pkg.iterdir())))
+        shutil.rmtree(tmp, ignore_errors=True)
+        return 0
+    print("campanha: nenhum pacote" + (f" em {day}" if day else " hoje"))
+    return 1
+
+
+def daily(day: str | None) -> int:
     out = subprocess.run(
         ["gh", "run", "list", "--repo", REPO, "--workflow", "daily", "--limit", "20",
          "--json", "databaseId,conclusion,createdAt,event"],
