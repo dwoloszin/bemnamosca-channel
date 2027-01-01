@@ -173,8 +173,8 @@
       "last": "2026-12-31 08:19:51"
     },
     "assets/music/bed_energetic_clap.mp3": {
-      "uses": 34,
-      "last": "2026-12-28 08:21:12"
+      "uses": 35,
+      "last": "2027-01-01 08:16:54"
     },
     "assets/music/bed_modern_pop.mp3": {
       "uses": 34,
@@ -1081,8 +1081,8 @@
       "last": "2026-10-04 10:10:32"
     },
     "img-channel/vertical/app_vichy_protetor_solar.jpg": {
-      "uses": 3,
-      "last": "2026-12-10 08:20:03"
+      "uses": 4,
+      "last": "2027-01-01 08:15:27"
     },
     "output/_work_carousel_feed/pexels/e1a88c3e35a400a8.jpg": {
       "uses": 1,
@@ -1837,8 +1837,8 @@
       "last": "2026-11-11 08:16:12"
     },
     "img-channel/vertical/app_colageno_dermup.jpg": {
-      "uses": 4,
-      "last": "2026-12-30 08:19:30"
+      "uses": 5,
+      "last": "2027-01-01 08:15:27"
     },
     "output/_work_carousel_feed/pexels/8fbdaa46dc11e475.jpg": {
       "uses": 1,
@@ -2673,8 +2673,8 @@
       "last": "2026-12-16 08:17:48"
     },
     "assets/images/ai/ai_20261210_outdoor-worker-applying-sunscreen.png": {
-      "uses": 2,
-      "last": "2026-12-29 08:16:26"
+      "uses": 3,
+      "last": "2027-01-01 08:15:27"
     },
     "assets/images/ai/ai_20261006_pharmacy-shelf-skincare.png": {
       "uses": 1,
@@ -3005,8 +3005,8 @@
       "last": "2026-12-29 08:16:26"
     },
     "assets/images/ai/ai_20261210_person-applying-sunscreen-outdoors.png": {
-      "uses": 1,
-      "last": "2026-12-29 08:16:26"
+      "uses": 2,
+      "last": "2027-01-01 08:15:27"
     },
     "assets/images/ai/ai_20261009_senior-person-exercising-resistance-trai.png": {
       "uses": 1,
@@ -3079,19 +3079,33 @@
     "assets/images/ai/ai_20261207_pharmacy-shelf-supplements-pills.png": {
       "uses": 1,
       "last": "2026-12-31 08:17:32"
+    },
+    "output/_work_carousel_feed/ai/ai_20270101_484109d902.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
+    },
+    "output/_work_carousel_feed/ai/ai_20270101_bda0ba9523.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
+    },
+    "output/_work_carousel_feed/ai/ai_20270101_67fa0edb53.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
+    },
+    "assets/images/ai/ai_20261231_dermatologist-skin-check.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
+    },
+    "assets/images/ai/ai_20261221_person-holding-pill-bottle-reading-label.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
+    },
+    "assets/images/ai/ai_20261230_wallet-price-pharmacy-expense.png": {
+      "uses": 1,
+      "last": "2027-01-01 08:15:27"
     }
   },
   "log": [
-    {
-      "time": "2026-08-15 11:04:54",
-      "output": "video.mp4",
-      "media": []
-    },
-    {
-      "time": "2026-08-15 11:31:53",
-      "output": "video.mp4",
-      "media": []
-    },
     {
       "time": "2026-08-16 11:02:22",
       "output": "video.mp4",
@@ -6229,6 +6243,28 @@
       "output": "video.mp4",
       "media": [],
       "music": "assets/music/bed_upbeat_acoustic.mp3"
+    },
+    {
+      "time": "2027-01-01 08:15:27",
+      "output": "video.mp4",
+      "media": [
+        "output/_work_carousel_feed/ai/ai_20270101_484109d902.png",
+        "output/_work_carousel_feed/ai/ai_20270101_bda0ba9523.png",
+        "output/_work_carousel_feed/ai/ai_20270101_67fa0edb53.png",
+        "assets/images/ai/ai_20261210_person-applying-sunscreen-outdoors.png",
+        "img-channel/vertical/app_vichy_protetor_solar.jpg",
+        "assets/images/ai/ai_20261210_outdoor-worker-applying-sunscreen.png",
+        "assets/images/ai/ai_20261231_dermatologist-skin-check.png",
+        "assets/images/ai/ai_20261221_person-holding-pill-bottle-reading-label.png",
+        "assets/images/ai/ai_20261230_wallet-price-pharmacy-expense.png",
+        "img-channel/vertical/app_colageno_dermup.jpg"
+      ]
+    },
+    {
+      "time": "2027-01-01 08:16:54",
+      "output": "video.mp4",
+      "media": [],
+      "music": "assets/music/bed_energetic_clap.mp3"
     }
   ]
 }
