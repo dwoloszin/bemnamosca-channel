@@ -1091,7 +1091,8 @@ campaign:
   days: [seg, qua, sex, dom]        # nunca 2 canetas seguidas (regra no codigo)
   publish_time: "18:00"             # horario de Brasilia; melhores videos sairam ~18h
   youtube: true                     # quando automatizar: so YouTube primeiro
-  instagram: false
+  instagram: true                   # Reel as ~18h (disparo noturno do workflow campaign)
+  instagram_skip_temas: [canetas]   # tema vigiado no Meta: canetas so no YouTube
   attempts: 4
   fact_check: true
   comment_invite_every: 2          # "me conta nos comentarios" no maximo 1 video sim, 1 nao

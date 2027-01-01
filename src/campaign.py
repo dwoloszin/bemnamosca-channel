@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from dataclasses import asdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -528,6 +529,14 @@ def run(cfg: Config, args: list[str]) -> int:
         if not pkg.is_absolute():
             pkg = pkg.resolve() if pkg.exists() else cd.campaign_dir(cfg) / args[1]
         return 0 if publish_youtube(cfg, pkg) else 1
+    if cmd == "instagram":
+        if len(args) >= 2 and args[1] == "stage":           # stage existing packages
+            for a in args[2:]:
+                pkg = Path(a) if Path(a).exists() else cd.campaign_dir(cfg) / a
+                stage_instagram(cfg, pkg.resolve(),
+                                json.loads((pkg / "meta.json").read_text(encoding="utf-8")))
+            return 0
+        return instagram_due(cfg)
     if cmd == "video":
         from .campaign_video import render
         if len(args) < 2:
@@ -632,6 +641,7 @@ def publish_youtube(cfg: Config, pkg: Path) -> str | None:
                      "convite": meta.get("convite", "")})
         _history_path(cfg).write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"  [campanha] agendado: https://youtu.be/{vid} — público em {local:%d/%m %H:%M} (Brasília)")
+        stage_instagram(cfg, pkg, meta)
     return vid
 
 
@@ -652,6 +662,9 @@ def daily(cfg: Config, schedule: list, week_dir: Path, label: str) -> int:
     now = datetime.now(ZoneInfo("America/Sao_Paulo"))
     today = now.date()
     forced = os.getenv("CAMPAIGN_DAY", "").strip()      # manual run: "2027-01-08"
+    if not forced and (now.hour, now.minute) >= (17, 45):
+        # evening slots: the Reel of the day (Instagram cannot schedule)
+        return instagram_due(cfg)
     if forced:
         from datetime import date as _d
         today = _d.fromisoformat(forced)
@@ -683,5 +696,96 @@ def daily(cfg: Config, schedule: list, week_dir: Path, label: str) -> int:
             rc = 1
             continue
         if not publish_youtube(cfg, pkg):
+            rc = 1
+    return rc
+
+
+# --------------------------------------------------------------------------
+# Instagram: Reels go live the moment they are posted (no scheduling), so the
+# morning run parks the video + caption in a GitHub release and an evening
+# slot (~18h) posts it. Pens stay off Instagram by default (watched topic).
+# --------------------------------------------------------------------------
+_IG_RELEASE = "campanha-ig"
+
+
+def _gh(*args: str) -> subprocess.CompletedProcess:
+    import os
+    repo = os.getenv("GITHUB_REPOSITORY") or str(cfg_repo())
+    return subprocess.run(["gh", *args, "--repo", repo], capture_output=True, text=True)
+
+
+def cfg_repo() -> str:
+    return "dwoloszin/bemnamosca-channel"
+
+
+def _ig_name(meta: dict) -> str:
+    return f"{meta['publicar_em'].split()[0]}_{meta['id'][:50]}"
+
+
+def stage_instagram(cfg: Config, pkg: Path, meta: dict) -> bool:
+    if not cfg.get("campaign.instagram", False):
+        return False
+    if meta.get("tema") in (cfg.get("campaign.instagram_skip_temas", ["canetas"]) or []):
+        print(f"  [campanha] instagram: tema {meta.get('tema')} fica só no YouTube")
+        return False
+    video, caption = pkg / "video.mp4", pkg / "instagram_post.txt"
+    if not video.exists() or not caption.exists():
+        print("  [campanha] instagram: sem vídeo ou legenda para guardar")
+        return False
+    if _gh("release", "view", _IG_RELEASE).returncode != 0:
+        _gh("release", "create", _IG_RELEASE, "--title", "Campanha: Reels aguardando 18h",
+            "--notes", "Arquivos temporários: o workflow campaign publica no Instagram às 18h e apaga.")
+    name = _ig_name(meta)
+    import shutil, tempfile
+    with tempfile.TemporaryDirectory() as td:
+        v, t = Path(td) / f"{name}.mp4", Path(td) / f"{name}.txt"
+        shutil.copyfile(video, v)
+        t.write_text(caption.read_text(encoding="utf-8")[:2150], encoding="utf-8")
+        r = _gh("release", "upload", _IG_RELEASE, str(v), str(t), "--clobber")
+    ok = r.returncode == 0
+    print(f"  [campanha] instagram: {'guardado para as 18h' if ok else 'falhou ao guardar: ' + r.stderr[:150]}")
+    return ok
+
+
+def instagram_due(cfg: Config) -> int:
+    """Post today's parked Reel(s). Idempotent via the state file."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    import tempfile
+    if not cfg.get("campaign.instagram", False):
+        print("  [campanha] instagram desligado na campanha")
+        return 0
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+    r = _gh("release", "view", _IG_RELEASE, "--json", "assets")
+    if r.returncode != 0:
+        print("  [campanha] instagram: nada guardado")
+        return 0
+    assets = {a["name"] for a in json.loads(r.stdout).get("assets", [])}
+    hist = _history(cfg)
+    rc = 0
+    for name in sorted(a[:-4] for a in assets if a.endswith(".mp4") and a.startswith(today)):
+        entry = next((h for h in hist if name.endswith(h.get("id", "")[:50])
+                      and (h.get("publish_at") or "")[:10] <= today), None)
+        if entry and entry.get("instagram"):
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            d = _gh("release", "download", _IG_RELEASE, "--pattern", f"{name}.*", "--dir", td)
+            v, t = Path(td) / f"{name}.mp4", Path(td) / f"{name}.txt"
+            if d.returncode != 0 or not v.exists():
+                print(f"  [campanha] instagram: falha ao baixar {name}")
+                rc = 1
+                continue
+            from .instagram_upload import upload_reel
+            caption = t.read_text(encoding="utf-8") if t.exists() else ""
+            media = upload_reel(cfg, v, caption, publish=True)
+        if media:
+            print(f"  [campanha] instagram: Reel publicado ({name[:10]})")
+            if entry is not None:
+                entry["instagram"] = True
+            _history_path(cfg).write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+            for ext in (".mp4", ".txt"):
+                _gh("release", "delete-asset", _IG_RELEASE, f"{name}{ext}", "--yes")
+        else:
+            print("  [campanha] instagram: publicação falhou — o próximo disparo tenta de novo")
             rc = 1
     return rc
