@@ -201,6 +201,8 @@ REGRAS
    fraco ou não for sobre {it.label}, o contexto fala do que os DADOS mostram (quantas
    marcas, diferença, queda) — nunca invente estudo, data, lei, órgão ou benefício.
    Estudo em andamento não é tratamento aprovado; diga a fase quando o material disser.
+   Variação de preço é de cada MARCA, nunca do princípio ativo: escreva "o Glempa caiu
+   13% desde outubro, enquanto o Jardiance ficou estável", jamais "a empagliflozina caiu".
 3. Evite ângulo regulatório ou de governo (agências, leis, SUS, planos de saúde).
 4. Nunca mande comprar; informe. Nunca diga que dá para trocar de marca por conta
    própria: a decisão é do médico. Nunca chame o app de grátis.
@@ -304,6 +306,9 @@ def _issues(it: cd.Item, c: dict, source: str) -> list[str]:
             out.append(f"{k}: não escreva links (o sistema acrescenta)")
         if "#" in t:
             out.append(f"{k}: não escreva hashtags (o sistema acrescenta)")
+        lab = cd.fold(it.label)
+        if re.search(rf"\b(?:a|o|preco d[ao])?\s*{re.escape(lab)}\s+(?:caiu|subiu|ficou mais (?:barat|car)|baixou|encareceu)", ft):
+            out.append(f"{k}: não diga que {it.label} subiu/caiu; diga qual marca variou")
         nums = invented_numbers(t, source)
         if nums:
             out.append(f"{k}: números que não estão nos dados nem no material: {nums}")

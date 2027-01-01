@@ -233,10 +233,15 @@ def to_item(g: dict, pool: dict | None = None, week: str = "") -> Item:
     for og in (pool or {}).get("grupos", []):
         if og.get("principio_ativo") == g["principio_ativo"] and og.get("id") != g.get("id"):
             sp = [_product(p, og) for p in og.get("produtos", []) if p.get("comparavel", True)]
-            trend = [p.trend for p in sp if p.trend is not None]
+            # a trend belongs to one product, never to the whole group
+            ref_p = next((p for p in sp if p.is_ref), None)
+            moved = min((p for p in sp if p.trend is not None), key=lambda p: p.trend, default=None)
             siblings.append({"comparacao": pretty_comparison(og["comparacao"]),
                              "referencia": og.get("preco_referencia"),
-                             "tendencia": min(trend) if trend else None})
+                             "referencia_nome": ref_p.name if ref_p else "",
+                             "referencia_tendencia": ref_p.trend if ref_p else None,
+                             "tendencia": moved.trend if moved else None,
+                             "tendencia_produto": moved.name if moved else ""})
     return Item(id=g.get("id") or fold(g["principio_ativo"]).replace(" ", "-"),
                 tema=g["tema"], principio=g["principio_ativo"], comparacao=pretty_comparison(g["comparacao"]),
                 unidade=g.get("unidade_de_preco", ""), products=prods, ref=ref, alt=alt,
@@ -320,19 +325,32 @@ def facts(it: Item) -> list[str]:
                    f"{brl(it.ref.price - it.alt.price)} a menos {_per(it)}).")
         if "mês" in it.unidade:
             out.append(f"- Em 12 meses nessa dose, a diferença soma {brl(12 * (it.ref.price - it.alt.price), cents=False)}.")
-    for p in it.products:
-        if p.trend is not None and abs(p.trend) >= 5:
-            word = "caiu" if p.trend < 0 else "subiu"
-            out.append(f"- {p.name} {word} {pct(p.trend)}% desde 1º de outubro de 2026 "
-                       f"(mediana de {p.chains90} redes).")
+    # Variation is per PRODUCT (var_90d_pct). The group label ("queda"/"alta")
+    # may hold both directions at once, so a post never says the ingredient
+    # rose or fell — it names the brand and contrasts with the stable ones.
+    moved = [p for p in it.products if p.trend is not None and abs(p.trend) >= 5]
+    for p in moved:
+        word = "caiu" if p.trend < 0 else "subiu"
+        out.append(f"- {p.name} {word} {pct(p.trend)}% desde 1º de outubro de 2026 "
+                   f"(mediana de {p.chains90} redes).")
+    if moved:
+        stable = [p.name for p in it.products if p.trend is not None and abs(p.trend) < 5]
+        if stable:
+            names = stable[0] if len(stable) == 1 else ", ".join(stable[:-1]) + " e " + stable[-1]
+            verb = "ficou estável" if len(stable) == 1 else "ficaram estáveis"
+            out.append(f"- No mesmo período, {names} {verb} (variação menor que 5%).")
+        if {p.trend < 0 for p in moved} == {True, False}:
+            out.append(f"- Atenção: houve marcas que caíram e marcas que subiram; não diga que "
+                       f"'{it.label}' subiu ou caiu — diga qual marca.")
     news = [p for p in it.products if p.since >= "2026-10-01"]
     for p in news:
         d = p.since.split("-")
         out.append(f"- {p.name} apareceu nos nossos dados em {d[2]}/{d[1]}/{d[0]} "
                    f"(marca recente nas farmácias; não é data oficial de lançamento).")
     for s in it.siblings:
-        if s.get("tendencia") is not None and s["tendencia"] <= -5:
-            out.append(f"- Na dose {s['comparacao']}, o preço caiu {pct(s['tendencia'])}% no mesmo período.")
+        if s.get("tendencia") is not None and s["tendencia"] <= -5 and s.get("tendencia_produto"):
+            out.append(f"- Na dose {s['comparacao']}, {s['tendencia_produto']} caiu "
+                       f"{pct(s['tendencia'])}% no mesmo período.")
     if it.avisos.get("exige_receita"):
         out.append("- Exige receita médica.")
     if it.avisos.get("troca_de_marca_so_com_medico"):

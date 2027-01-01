@@ -134,13 +134,16 @@ def rows_for(it: Item, limit: int = 6) -> tuple[list[Row], int]:
     if len(it.products) == 1 and it.siblings:
         p = it.products[0]
         doses = [(it.comparacao, p.price, p.trend)] + [
-            (s["comparacao"], s["referencia"], s.get("tendencia")) for s in it.siblings
+            # the row shows the reference brand's price, so only its own trend
+            (s["comparacao"], s["referencia"], s.get("referencia_tendencia")) for s in it.siblings
             if s.get("referencia")]
         doses.sort(key=lambda x: x[1])
         rows = []
         for comp, price, tr in doses[:limit]:
             trend = f" · {'-' if tr < 0 else '+'}{pct(tr)}% desde out." if tr is not None and abs(tr) >= 1 else ""
-            rows.append(Row(comp.split(" — ")[0], f"{p.name}{trend}", price, brl(price),
+            name = p.name if comp == it.comparacao else next(
+                (s.get("referencia_nome") for s in it.siblings if s["comparacao"] == comp), "") or p.name
+            rows.append(Row(comp.split(" — ")[0], f"{name}{trend}", price, brl(price),
                             "alt" if comp == it.comparacao else "normal"))
         return rows, max(0, len(doses) - limit)
     prods = list(it.products)
