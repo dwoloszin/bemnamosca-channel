@@ -288,7 +288,8 @@ def build_metadata(cfg: Config, title: str, description: str | None,
                    tags: list[str] | None, links: list[str] | None,
                    chapters: list[tuple[float, str]] | None,
                    is_short: bool,
-                   synthetic_media: bool = False) -> dict:
+                   synthetic_media: bool = False,
+                   publish_at: str | None = None) -> dict:
     topic = cfg.get("theme.topic", "")
     tagline = cfg.get("channel.brand_tagline", "")
 
@@ -337,7 +338,13 @@ def build_metadata(cfg: Config, title: str, description: str | None,
         # (the "altered or synthetic content" label). Set automatically on the
         # days the carousel used an AI photo — see src/ai_image.py.
         status["containsSyntheticMedia"] = True
-    if privacy == "scheduled":
+    if publish_at:
+        # Fixed time chosen by the caller (the campaign posts at 18h BRT on
+        # its own calendar, not in the daily slot rotation).
+        status["privacyStatus"] = "private"
+        status["publishAt"] = publish_at
+        print(f"  [youtube] scheduled to go PUBLIC at {publish_at} (UTC)")
+    elif privacy == "scheduled":
         slot = next_publish_slot(cfg)
         if slot:
             # YouTube scheduling = private + publishAt; auto-publishes then.
@@ -371,7 +378,8 @@ def upload_video(cfg: Config, video_path: Path, title: str, *,
                  thumbnail: Path | None = None,
                  captions_srt: Path | None = None,
                  is_short: bool = False,
-                 synthetic_media: bool = False) -> str | None:
+                 synthetic_media: bool = False,
+                 publish_at: str | None = None) -> str | None:
     if not cfg.get("youtube.enabled", False):
         print("  [youtube] upload disabled (set youtube.enabled: true in config.yaml).")
         return None
@@ -379,7 +387,8 @@ def upload_video(cfg: Config, video_path: Path, title: str, *,
         from googleapiclient.errors import HttpError
         from googleapiclient.http import MediaFileUpload
         service = _get_service(cfg)
-        body = build_metadata(cfg, title, description, tags, links, chapters, is_short, synthetic_media=synthetic_media)
+        body = build_metadata(cfg, title, description, tags, links, chapters, is_short,
+                              synthetic_media=synthetic_media, publish_at=publish_at)
 
         def run_insert(req):
             resp = None

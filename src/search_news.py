@@ -163,8 +163,13 @@ def locale_of(cfg: Config) -> dict:
     return {"gl": cfg.get("search.gl", gl), "hl": cfg.get("search.hl", hl)}
 
 
-def search_news(cfg: Config, queries: list[str], per_query: int = 10) -> list[NewsItem]:
-    """Search all queries through the key tiers. Returns real news items."""
+def search_news(cfg: Config, queries: list[str], per_query: int = 10,
+                period: str = "") -> list[NewsItem]:
+    """Search all queries through the key tiers. Returns real news items.
+
+    `period` widens Serper's window ("m" month, "y" year; default = past week).
+    The campaign researches an ingredient, not a fresh story, so a week is
+    too narrow there; the daily video keeps the one-week default."""
     state = _State(cfg.output_dir / "search_keys_state.json")
     locale = locale_of(cfg)
     tiers = [
@@ -179,7 +184,10 @@ def search_news(cfg: Config, queries: list[str], per_query: int = 10) -> list[Ne
             for key in keys:
                 if not state.usable(key):
                     continue
-                res = fn(key, query, per_query, locale)
+                loc = dict(locale or {})
+                if period and fn is _serper_search:
+                    loc["tbs"] = f"qdr:{period}"
+                res = fn(key, query, per_query, loc)
                 if res == "invalid":
                     print(f"  [search] {tier_name} key ...{key[-4:]} invalid — retiring")
                     state.mark(key, invalid=True)

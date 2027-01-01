@@ -1081,6 +1081,25 @@ tiktok:
 # --------------------------------------------------------------------------
 # SCHEDULING / OUTPUT
 # --------------------------------------------------------------------------
+
+# Radar de precos (campanha, 01/01/2027): serie EXTRA, separada do video diario.
+# Dados: repo privado bemnamosca-campaign-data (token CAMPAIGN_DATA_TOKEN no .env);
+# a copia local fica em output/campanha/ (fora do git: este repo e publico).
+# Por enquanto so gera localmente (imagens, roteiro sem voz e textos por plataforma).
+campaign:
+  posts_per_week: 4
+  days: [seg, qua, sex, dom]        # nunca 2 canetas seguidas (regra no codigo)
+  publish_time: "18:00"             # horario de Brasilia; melhores videos sairam ~18h
+  youtube: true                     # quando automatizar: so YouTube primeiro
+  instagram: false
+  attempts: 4
+  fact_check: true
+  comment_invite_every: 2          # "me conta nos comentarios" no maximo 1 video sim, 1 nao
+  utm_campaign: radar
+  research_period: "y"             # janela da pesquisa de estudos/noticias (Serper)
+  research_block: []                # o angulo regulatorio e evitado no texto, nao no material
+  app_screen: "Screenshot_20260814_203430_Chrome.jpg"   # tela do app no fim do video (inicio: busca + comparar)
+
 output:
   dir: "output"                    # rendered videos + metadata land here
   keep_workdir: false              # delete temp files after each run

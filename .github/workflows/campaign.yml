@@ -1,0 +1,121 @@
+name: campaign
+
+# Radar de precos (campanha): o post planejado para HOJE, do inicio ao fim.
+# Gera textos/imagens, renderiza o Short com voz e agenda no YouTube para as
+# 18h de Brasilia (privado + publishAt: o YouTube publica sozinho na hora).
+#
+# Varios disparos por manha; output/campanha_estado.json (versionado) diz o que
+# ja foi agendado, entao so o primeiro disparo que der certo trabalha.
+# Os DADOS de preco vem do repo privado (CAMPAIGN_DATA_TOKEN) e NUNCA entram
+# neste repo publico: ficam so na maquina do runner. O log nao imprime precos.
+#
+# Pacote para postar a mao (TikTok, LinkedIn, Facebook...): artefato
+# "campanha-<run>" com video, slides, post unico e os textos por plataforma.
+
+on:
+  schedule:
+    - cron: "17 12 * * *"    # 09:17 Brasilia
+    - cron: "47 13 * * *"    # 10:47
+    - cron: "17 15 * * *"    # 12:17
+    - cron: "47 16 * * *"    # 13:47
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Rodar como se fosse este dia (AAAA-MM-DD). Vazio = hoje. Agenda para as 18h desse dia."
+        type: string
+        default: ""
+      dry_run:
+        description: "Gera tudo mas NAO publica"
+        type: boolean
+        default: false
+
+concurrency:
+  group: campaign
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg e tzdata
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tzdata > /dev/null
+
+      - name: Dependencias
+        run: pip install -q -r requirements.txt
+
+      - name: Segredos -> arquivos
+        env:
+          ELEVENLABS_API_KEYS: ${{ secrets.ELEVENLABS_API_KEYS }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY_IMG: ${{ secrets.GEMINI_API_KEY_IMG }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          SERPER_API_KEYS: ${{ secrets.SERPER_API_KEYS }}
+          SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
+          CAMPAIGN_DATA_TOKEN: ${{ secrets.CAMPAIGN_DATA_TOKEN }}
+          CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+          TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+        run: python scripts/ci_bootstrap.py
+
+      - name: Dry run (nao publica)
+        if: ${{ inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import yaml, pathlib
+          p = pathlib.Path("config.yaml"); c = yaml.safe_load(p.read_text(encoding="utf-8"))
+          c.setdefault("campaign", {})["youtube"] = False
+          c.setdefault("youtube", {})["enabled"] = False
+          p.write_text(yaml.safe_dump(c, allow_unicode=True, sort_keys=False), encoding="utf-8")
+          print("dry run: campaign.youtube / youtube.enabled = False")
+          PY
+
+      - name: Post do dia
+        env:
+          CAMPAIGN_CI: "1"
+          CAMPAIGN_DAY: ${{ inputs.dia }}
+          TZ: America/Sao_Paulo
+          PYTHONIOENCODING: utf-8
+        run: |
+          mkdir -p output
+          python -u main.py campaign daily 2>&1 | tee output/campanha_run.log
+
+      - name: Pacote para postar a mao (artefato)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campanha-${{ github.run_id }}
+          path: |
+            output/campanha/*/*/video.mp4
+            output/campanha/*/*/*.jpg
+            output/campanha/*/*/*.txt
+            !output/campanha/*/*/material_pesquisa.txt
+            output/campanha_run.log
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Estado de volta no repositorio
+        if: always() && !inputs.dry_run
+        run: |
+          git config user.name "bemnamosca-bot"
+          git config user.email "bot@bemnamosca.local"
+          git add -f output/campanha_estado.json 2>/dev/null || true
+          git add -f assets/images/ai/*.png assets/images/ai/*.jpg 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "campaign state: $(TZ=America/Sao_Paulo date +'%Y-%m-%d %H:%M') [skip ci]"
+            git pull --rebase -q origin ${{ github.ref_name }} || true
+            git push -q
+          else
+            echo "nada a salvar"
+          fi
