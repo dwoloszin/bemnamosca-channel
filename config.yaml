@@ -634,6 +634,9 @@ promo:
   # 17/12: false = o rodizio de promos NAO sobe mais no YouTube (so Instagram).
   # Repostar o mesmo video a cada ~16 dias fez o YouTube enterrar o canal.
   loop_youtube: false
+  # 01/01/2027: desligado tambem no Instagram. 100 dos ultimos 200 posts de la
+  # eram este promo com a mesma legenda, e a conta nunca passou de 12 views.
+  loop_instagram: false
   # Avisos antes de subir (nao bloqueiam, so alertam no terminal). No
   # Instagram TODO video de feed vira Reel, e a API so reclama depois de
   # hospedar o arquivo — melhor descobrir aqui.

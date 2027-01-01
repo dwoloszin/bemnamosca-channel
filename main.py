@@ -214,7 +214,15 @@ def main(argv: list[str] | None = None) -> int:
             # the YouTube channel duplicates (75 of 150 uploads), and YouTube
             # buried the whole channel: 373 views in Oct, 17 in Dec. The loop
             # stays on Instagram; YouTube gets only the day's new video.
-            rc |= promo.run_loop(cfg, to_youtube=bool(cfg.get("promo.loop_youtube", False)))
+            # 01/01: off on Instagram too — 100 of its last 200 posts were this
+            # promo with the same caption, and the account never passed 12
+            # views. Each platform gets only the day's new video.
+            to_yt = bool(cfg.get("promo.loop_youtube", False))
+            to_ig = bool(cfg.get("promo.loop_instagram", False))
+            if to_yt or to_ig:
+                rc |= promo.run_loop(cfg, to_youtube=to_yt, to_instagram=to_ig)
+            else:
+                print("  loop off on every platform (promo.loop_youtube / loop_instagram)")
             mark("loop")
         print("\n" + "=" * 60)
         print("3/3  carousel — slides + caption + single post + video")
