@@ -719,31 +719,62 @@ def _source_label(item: NewsItem) -> str:
     return m.group(1) if m else (raw.split(" - ")[-1] if " - " in raw else raw)
 
 
-def build_caption(cfg: Config, slides: list[Slide], item: NewsItem) -> str:
-    """Caption for the carousel — the slides carry the story, so this is short."""
-    parts = [slides[0].headline, "", slides[1].body if len(slides) > 1 else ""]
-    parts += ["", "➡️ Arraste para ver o que fazer.", ""]
+def _question_pool(cfg: Config, slides: list[Slide]) -> list[str]:
+    """Backup questions: the neutral pool for a story about someone in
+    hardship (same rule as the slides and LinkedIn), the price pool otherwise."""
+    from .product_context import bridge_allowed
+    story = " ".join(f"{s.headline} {s.body}" for s in slides)
+    key = "linkedin.questions" if bridge_allowed(cfg, story)[0] else "linkedin.questions_neutral"
+    return cfg.get(key, []) or []
+
+
+def _story_question(cfg: Config, slides: list[Slide]) -> str:
+    from .caption_style import question
+    return question([s.narration for s in slides], _question_pool(cfg, slides))
+
+
+def _beats(slides: list[Slide]) -> list[str]:
+    from .caption_style import beat, same_start
+    out = []
+    for s in slides[1:]:
+        if s.body and not (out and same_start(s.body, out[-1][2:])):
+            out.append(beat(s.role, s.body))
+    return out
+
+
+def build_caption(cfg: Config, slides: list[Slide], item: NewsItem,
+                  fmt: str | None = None) -> str:
+    """Caption for the carousel (and the Reel made from it): hook line, one
+    marked line per slide, the story's own question, source, links, tags."""
+    from .caption_style import hook
+    parts = [hook(fmt, slides[0].headline), *_beats(slides)]
+    q = _story_question(cfg, slides)
+    if q:
+        parts.append("💬 " + q)
     suffix = cfg.get("instagram.caption_suffix", "")
     if suffix:
-        parts += [suffix, ""]
-    parts += [f"Fonte: {_source_label(item)}", "", _links(cfg), "", _hashtags(cfg, slides)]
-    return "\n".join(p for p in parts if p is not None).strip()
+        parts.append("👉 " + suffix)
+    parts += [f"🔎 Fonte: {_source_label(item)}", _links(cfg), _hashtags(cfg, slides)]
+    return "\n\n".join(p for p in parts if p).strip()
 
 
-def build_single_post(cfg: Config, slides: list[Slide], item: NewsItem) -> str:
+def build_single_post(cfg: Config, slides: list[Slide], item: NewsItem,
+                      fmt: str | None = None) -> str:
     """One post carrying EVERYTHING in its text, for a single image or a
     text-only platform — the whole five beats, in order, spelled out."""
-    lines = [slides[0].headline.upper(), ""]
-    for s in slides[1:]:
-        if s.body:
-            lines.append(s.body)
-            lines.append("")
+    from .caption_style import hook
+    parts = [hook(fmt, slides[0].headline)]
+    if slides[0].body:
+        parts.append(slides[0].body)
+    parts += _beats(slides)
+    q = _story_question(cfg, slides)
+    if q:
+        parts.append("💬 " + q)
     suffix = cfg.get("instagram.caption_suffix", "")
     if suffix:
-        lines += [suffix, ""]
-    lines += [f"Fonte: {_source_label(item)} — {item.link}", "", _links(cfg), "",
-              _hashtags(cfg, slides)]
-    return "\n".join(lines).strip()
+        parts.append("👉 " + suffix)
+    parts += [f"🔎 Fonte: {_source_label(item)} — {item.link}", _links(cfg), _hashtags(cfg, slides)]
+    return "\n\n".join(p for p in parts if p).strip()
 
 
 # --------------------------------------------------------------------------
@@ -1172,8 +1203,16 @@ def make_carousel(cfg: Config, topic: str | None = None,
     if picked:
         record_usage(cfg, pkg / "video.mp4", picked)
 
-    (pkg / "carousel.txt").write_text(build_caption(cfg, slides, item), encoding="utf-8")
-    (pkg / "post.txt").write_text(build_single_post(cfg, slides, item), encoding="utf-8")
+    (pkg / "carousel.txt").write_text(build_caption(cfg, slides, item, fmt.name), encoding="utf-8")
+    (pkg / "post.txt").write_text(build_single_post(cfg, slides, item, fmt.name), encoding="utf-8")
+    story_q = _story_question(cfg, slides)
+    # the one supporting line for the short captions: a FACT beat — in the
+    # "mito" format slide 2 is the misconception, never to be quoted alone
+    _fact_roles = ("noticia", "fato", "resposta", "achado", "pesquisa", "ponto1")
+    fact_line = next((s.body for s in slides[1:] if s.role in _fact_roles and s.body),
+                     slides[1].body if len(slides) > 1 else "")
+    from .caption_style import question as _pool_q
+    page_q = _pool_q([], _question_pool(cfg, slides))   # profile uses story_q
     # TikTok gets its own caption (no links, no drug-brand hashtags) — using
     # post.txt there got posts locked for "community guidelines violation".
     from .social_captions import (build_tiktok_caption, build_facebook_caption,
@@ -1183,20 +1222,20 @@ def make_carousel(cfg: Config, topic: str | None = None,
     stags = story_hashtags(slides[0].headline,
                            " ".join(f"{s.headline} {s.body}" for s in slides))
     (pkg / "tiktok.txt").write_text(build_tiktok_caption(
-        cfg, slides[0].headline, slides[1].body if len(slides) > 1 else "",
-        tags=stags),
+        cfg, slides[0].headline, fact_line,
+        question=story_q, fmt=fmt.name, tags=stags),
         encoding="utf-8")
     # Company page gets its own short text for the video — never the same
     # words as linkedin.txt (profile), or LinkedIn suppresses one of the two.
     (pkg / "linkedin_page.txt").write_text(build_linkedin_page_caption(
-        cfg, slides[0].headline, slides[1].body if len(slides) > 1 else "",
-        tags=stags),
+        cfg, slides[0].headline, fact_line,
+        question=page_q, fmt=fmt.name, tags=stags),
         encoding="utf-8")
     # Facebook page Reels are posted BY HAND (the native page<->Instagram
     # link is blocked on this account) — the caption ships ready to paste.
     (pkg / "facebook.txt").write_text(build_facebook_caption(
-        cfg, slides[0].headline, slides[1].body if len(slides) > 1 else "",
-        tags=stags),
+        cfg, slides[0].headline, fact_line,
+        question=story_q, fmt=fmt.name, tags=stags),
         encoding="utf-8")
     (pkg / "meta.json").write_text(json.dumps({
         "created": time.strftime("%Y-%m-%d %H:%M"),

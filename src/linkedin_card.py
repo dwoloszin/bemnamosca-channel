@@ -382,28 +382,33 @@ def _opening(headline: str, deck: str) -> str:
 
 def build_linkedin_text(cfg: Config, *, headline: str, deck: str,
                         bodies: list[str], story: str,
-                        when: date | None = None) -> tuple[str, str]:
+                        when: date | None = None, roles: list[str] | None = None,
+                        fmt: str | None = None, story_question: str = "") -> tuple[str, str]:
     """Returns (post_text, first_comment).
 
     LinkedIn rewards dwell time and early comments and penalises posts that
     send people off-platform. So: no link in the body (it goes in the first
-    comment), one idea per line, a concrete question at the end, and three
-    hashtags instead of eight. The Instagram post.txt breaks every one of
-    those rules — it was written for a different feed.
+    comment), one idea per paragraph with an emoji marker, the question on
+    its own line, and three hashtags instead of eight. The hook line goes
+    alone at the top: it is what shows before "...ver mais".
 
     A story about a person in hardship (bridge_allowed) gets no product
     paragraph and a neutral question, the same rule the slides follow.
     """
+    from .caption_style import beat, hook, same_start
     from .links import app_url
     from .product_context import bridge_allowed
     when = when or date.today()
     allowed, _ = bridge_allowed(cfg, story)
 
-    parts = [_opening(headline, deck), ""]
-    for b in bodies:
+    parts = [hook(fmt, headline.rstrip(".?!") + ".")]
+    if deck and deck != headline and not same_start(deck, headline):
+        parts.append(deck.strip())
+    roles = roles or []
+    for i, b in enumerate(bodies):
         b = (b or "").strip()
-        if b:
-            parts += [b, ""]
+        if b and not same_start(b, parts[-1].lstrip("📰🤔❓📋🔬 ")):
+            parts.append(beat(roles[i] if i < len(roles) else "", b))
     # The slides' "aplicacao" beat usually pitches the app already; adding
     # the stock pitch after it said the same thing twice in a row.
     mentions_app = any(re.search(r"(?i)(^|[^a-z])app([^a-z]|$)|bem na mosca", b or "")
@@ -411,11 +416,13 @@ def build_linkedin_text(cfg: Config, *, headline: str, deck: str,
     if allowed and not mentions_app:
         pitch = str(cfg.get("linkedin.pitch", "")).strip()
         if pitch:
-            parts += [pitch, ""]
+            parts.append("📲 " + pitch)
     pool_key = "linkedin.questions" if allowed else "linkedin.questions_neutral"
     questions = [q for q in (cfg.get(pool_key, []) or []) if str(q).strip()]
-    if questions:
-        parts += [str(questions[when.toordinal() % len(questions)]), ""]
+    q = story_question or (str(questions[when.toordinal() % len(questions)]) if questions else "")
+    if q:
+        parts.append("💬 " + q)
+    parts.append("👇 Link no primeiro comentário.")
     # Story tags first (mined from the text), the static brand tags topping
     # up to three — before 14/09 the same three shipped every single day.
     from .social_captions import story_hashtags
@@ -427,11 +434,21 @@ def build_linkedin_text(cfg: Config, *, headline: str, deck: str,
                     or seen.add(re.sub(r"[^a-z0-9]", "", str(t).lower())))][:3]
     if tags:
         parts.append(" ".join(t if t.startswith("#") else f"#{t}" for t in tags))
-    text = "\n".join(parts).strip()
+    text = "\n\n".join(parts).strip()
 
     url = app_url(cfg, "linkedin", content="card")
-    comment = str(cfg.get("linkedin.comment", "Para comparar: {url}")).replace("{url}", url)
+    comment = "🔗 " + str(cfg.get("linkedin.comment", "Para comparar: {url}")).replace("{url}", url)
     return text, comment
+
+
+def _story_q(cfg: Config, slides: list[dict], story: str) -> str:
+    """The video's own closing question — unless the story is about someone
+    in hardship, where the neutral pool applies (see bridge_allowed)."""
+    from .caption_style import question
+    from .product_context import bridge_allowed
+    if not bridge_allowed(cfg, story)[0]:
+        return ""
+    return question([s.get("narration", "") for s in slides])
 
 
 def text_from_package(cfg: Config, pkg: Path, when: date | None = None) -> Path | None:
@@ -453,7 +470,8 @@ def text_from_package(cfg: Config, pkg: Path, when: date | None = None) -> Path 
         headline=_clean_headline(meta.get("headline") or slides[0]["headline"]),
         deck=slides[0].get("body", ""),
         bodies=[s.get("body", "") for s in slides[1:5]],
-        story=story, when=when)
+        story=story, when=when, roles=[s.get("role", "") for s in slides[1:5]],
+        fmt=meta.get("format"), story_question=_story_q(cfg, slides, story))
     out = pkg / "linkedin.txt"
     out.write_text(
         text + "\n\n" + "-" * 60 + "\n"

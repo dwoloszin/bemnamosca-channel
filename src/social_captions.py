@@ -105,14 +105,16 @@ def _clean_tag(tag: str) -> str:
 
 
 def build_tiktok_caption(cfg: Config, headline: str, fact: str = "",
-                         question: str = "", tags: list[str] | None = None) -> str:
+                         question: str = "", tags: list[str] | None = None,
+                         fmt: str | None = None) -> str:
     """~300 chars: headline + one factual line + question + safe hashtags."""
+    from .caption_style import hook
     head = headline.strip().rstrip(".")
-    parts = [head + ("" if head.endswith(("?", "!", "…")) else ".")]
+    parts = [hook(fmt, head + ("" if head.endswith(("?", "!", "…")) else "."))]
     if fact.strip():
-        parts.append(fact.strip())
-    parts.append(question.strip() or "Você já pesquisou o preço antes de comprar?")
-    parts.append("Buscador de preços — a compra é feita na farmácia.")
+        parts.append("👉 " + fact.strip())
+    parts.append("💬 " + (question.strip() or "Você já pesquisou o preço antes de comprar?"))
+    parts.append("ℹ️ Buscador de preços — a compra é feita na farmácia.")
     body = "\n\n".join(parts)
 
     picked: list[str] = []
@@ -128,20 +130,22 @@ def build_tiktok_caption(cfg: Config, headline: str, fact: str = "",
 
 
 def build_facebook_caption(cfg: Config, headline: str, fact: str = "",
-                           question: str = "", tags: list[str] | None = None) -> str:
+                           question: str = "", tags: list[str] | None = None,
+                           fmt: str | None = None) -> str:
     """Caption for the MANUAL Reels post on the Facebook page (the native
     page<->Instagram link is blocked on this account, so the user uploads the
     video by hand). Facebook sits between TikTok and YouTube: short like the
     TikTok text, but a link in the caption is fine there (no LinkedIn-style
     down-ranking) and drug-brand hashtags are not TikTok's minefield."""
     from .links import app_url
+    from .caption_style import hook
     head = headline.strip().rstrip(".")
-    parts = [head + ("" if head.endswith(("?", "!", "…")) else ".")]
+    parts = [hook(fmt, head + ("" if head.endswith(("?", "!", "…")) else "."))]
     if fact.strip():
-        parts.append(fact.strip())
-    parts.append(question.strip() or "Você compara o preço antes de comprar?")
-    parts.append("Buscador de preços — a compra é feita na farmácia.\n"
-                 + app_url(cfg, "facebook", content="reel"))
+        parts.append("👉 " + fact.strip())
+    parts.append("💬 " + (question.strip() or "Você compara o preço antes de comprar?"))
+    parts.append("ℹ️ Buscador de preços — a compra é feita na farmácia.\n"
+                 "🔗 " + app_url(cfg, "facebook", content="reel"))
     picked: list[str] = []
     for t in (tags or []) + _SAFE_BASE_TAGS:
         c = _clean_tag(t)
@@ -154,18 +158,20 @@ def build_facebook_caption(cfg: Config, headline: str, fact: str = "",
 
 
 def build_linkedin_page_caption(cfg: Config, headline: str, fact: str = "",
-                                question: str = "", tags: list[str] | None = None) -> str:
+                                question: str = "", tags: list[str] | None = None,
+                                fmt: str | None = None) -> str:
     """Company-page post for the day's VIDEO. Deliberately different from
     linkedin.txt (the personal-profile text): if page and profile post the
     same words on the same day, LinkedIn suppresses one of them. Short, no
     URL in the body (external links are down-ranked), a question for the
     comments, and a few hashtags — drug/ingredient tags are fine here, this
     is not TikTok's moderation."""
+    from .caption_style import hook
     head = headline.strip().rstrip(".")
-    parts = [head + ("" if head.endswith(("?", "!", "…")) else ".")]
+    parts = [hook(fmt, head + ("" if head.endswith(("?", "!", "…")) else "."))]
     if fact.strip():
-        parts.append(fact.strip())
-    parts.append(question.strip() or "Você compara o preço antes de comprar?")
+        parts.append("👉 " + fact.strip())
+    parts.append("💬 " + (question.strip() or "Você compara o preço antes de comprar?"))
     picked: list[str] = []
     for t in (tags or []) + ["medicamentos", "farmacia", "saude", "economia"]:
         c = _clean_tag(t)
