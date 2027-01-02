@@ -143,7 +143,8 @@
     "usodoprotetorsolaraumentamastaxadecncerdepeletambm": 1798543156.001663,
     "peptdeosganhamespaonaestticaepesquisaapontabenefcios": 1798629896.1452584,
     "dermatologistaorientasobreimportnciadoscuidadosdiriosnapreve": 1798716175.5260932,
-    "almdoprotetorsolar5cuidadoscomapeleduranteovero": 1798802338.7564394
+    "almdoprotetorsolar5cuidadoscomapeleduranteovero": 1798802338.7564394,
+    "pesquisadoresdomittransformamresduosplsticosemingredientesal": 1798890413.342408
   },
   "entries": [
     {
@@ -3741,6 +3742,28 @@
             "protetor",
             "solar",
             "ver"
+          ]
+        }
+      ]
+    },
+    {
+      "ts": 1798890413.342408,
+      "date": "2027-01-02 08:46",
+      "kind": "carousel",
+      "title": "Pl\u00e1stico transformado em prote\u00edna em laborat\u00f3rio",
+      "stories": [
+        {
+          "key": "pesquisadoresdomittransformamresduosplsticosemingredientesal",
+          "title": "Pesquisadores do MIT transformam res\u00edduos pl\u00e1sticos em ingredientes alimentares",
+          "tokens": [
+            "alimentares",
+            "duos",
+            "ingredientes",
+            "mit",
+            "pesquisadores",
+            "res",
+            "sticos",
+            "transformam"
           ]
         }
       ]
