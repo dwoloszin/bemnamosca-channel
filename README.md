@@ -1,5 +1,7 @@
 # Bem na Mosca — canal de conteúdo automático
 
+> **Retrato atual de tudo** (vídeo diário, campanha Radar de preços, Radar explica semanal, voz, pesquisa, legendas, publicação e acompanhamento): [docs/COMO_FUNCIONA.md](docs/COMO_FUNCIONA.md). Algumas partes abaixo estão desatualizadas.
+
 Rotina diária que transforma **a notícia do dia sobre produtos de farmácia**
 (medicamentos, suplementos como whey/creatina/vitaminas, dermocosméticos) em um Short
 vertical narrado (YouTube + Instagram Reels), um card para o LinkedIn e um

@@ -51,3 +51,6 @@ output/amostras_voz/
 videos/*.mp4
 
 !assets/sfx/
+
+# teste de compilado de videos (Google Flow), abandonado 02/01/2027 - fica local
+videos/medicamentos/
