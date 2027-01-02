@@ -106,6 +106,8 @@ jobs:
         run: |
           mkdir -p output
           python -u main.py campaign daily 2>&1 | tee output/campanha_run.log
+          # Radar explica (sabados): so age no dia configurado, antes das 17h
+          EXPLAIN_DAY="$CAMPAIGN_DAY" python -u main.py explainer weekly 2>&1 | tee -a output/campanha_run.log
 
       - name: Pacote para postar a mao (artefato)
         if: always()
@@ -117,6 +119,10 @@ jobs:
             output/campanha/*/*/*.jpg
             output/campanha/*/*/*.txt
             !output/campanha/*/*/material_pesquisa.txt
+            output/explica/*/video.mp4
+            output/explica/*/*.txt
+            output/explica/*/storyboard.jpg
+            !output/explica/*/material_pesquisa.txt
             output/campanha_run.log
           retention-days: 14
           if-no-files-found: ignore

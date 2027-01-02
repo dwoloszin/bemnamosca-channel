@@ -77,7 +77,9 @@ def _tag(cfg: Config, falas: list[str]) -> list[str]:
     from .voice_tags import ALLOWED, TAG, _words, supports_tags
     if not supports_tags(cfg):
         return falas
-    allowed = set(ALLOWED) | _BREATHS
+    # no laughing over prices and treatments (a [chuckles] landed on "R$ 48,65
+    # a menos por caixa" on 02/01/2027): health + money is never a joke
+    allowed = (set(ALLOWED) - {"chuckles"}) | _BREATHS
     client = get_llm(cfg)
     numbered = "\n".join(f"{i}. {t}" for i, t in enumerate(falas, 1))
     data = _ask_json(client, f"""Add voice delivery tags to this Brazilian Portuguese narration of a short,

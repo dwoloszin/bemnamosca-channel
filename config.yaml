@@ -1100,6 +1100,15 @@ campaign:
   research_period: "y"             # janela da pesquisa de estudos/noticias (Serper)
   research_block: []                # o angulo regulatorio e evitado no texto, nao no material
   app_screen: "Screenshot_20260814_203430_Chrome.jpg"   # tela do app no fim do video (inicio: busca + comparar)
+# Radar explica: video semanal de 60-90 s sobre um tratamento (doenca, como age,
+# marcas, preco por marca). Roda no workflow campaign, depois do post do dia.
+explainer:
+  enabled: true
+  day: sab
+  publish_time: "18:00"
+  skip_temas: [canetas]            # tema vigiado no TikTok/IG
+  music: assets/music/bed_modern_pop.mp3
+  attempts: 4
 
 output:
   dir: "output"                    # rendered videos + metadata land here

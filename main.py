@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=[
         "setup", "news", "voices", "short", "listicle", "long", "comparison",
         "post", "igpost", "cars", "reels", "tiktok", "tiktok-auth", "run",
-        "youtube-test", "oneuse", "loop", "carousel", "daily", "campaign",
+        "youtube-test", "oneuse", "loop", "carousel", "daily", "campaign", "explainer",
     ])
     parser.add_argument("extra", nargs="*",
                         help="optional: a topic in quotes and/or a media folder "
@@ -127,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_news(cfg)
     if args.command == "voices":
         return _cmd_voices(cfg, first_extra)
+    if args.command == "explainer":
+        # Radar explica: weekly 60-90 s video on one treatment (pilot, local).
+        # Usage: python main.py explainer storyboard <principio>
+        from src.explainer import run as _explainer
+        return _explainer(cfg, args.extra)
     if args.command == "campaign":
         # Radar de precos: extra series from the private campaign data repo.
         # Usage: python main.py campaign [plan|build] [all|<id> ...]
