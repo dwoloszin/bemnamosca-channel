@@ -201,4 +201,7 @@ python scripts\fetch_today.py 2026-10-04   # um dia específico
 
 # o mesmo comando tambem baixa o pacote da campanha "Radar de precos" (dias com post)
 # -> output\campanha\<semana>\<NN_data_item>\ (video.mp4, slides, post_unico.jpg, textos por rede)
+# tambem o "Radar explica" (semanal, sabados) -> output\explica\<data_item>\
+# campanha e semanal: baixa TODO pacote ainda nao baixado dos ultimos 14 dias (mesmo de
+# dias em que o script nao rodou) e lista no fim "*** N VIDEO(S) NOVO(S) ***"
 
